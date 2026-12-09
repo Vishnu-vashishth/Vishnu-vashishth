@@ -7,6 +7,45 @@
       <feGaussianBlur stdDeviation="2.5" result="blur"/>
       <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
+    <!-- Agent Brand Emblems (centered at 0,0, ~20x20) -->
+    <!-- Antigravity: Sweeping levitation delta -->
+    <g id="ico-antigravity">
+      <circle cx="0" cy="0" r="13" fill="#081A10" stroke="#4ADE80" stroke-width="1.4"/>
+      <path d="M 0 -8 C 3 -2, 6 4, 8 7 L 4 7 C 2.5 4, 1.2 1.5, 0 -1.5 C -1.2 1.5, -2.5 4, -4 7 L -8 7 C -6 4, -3 -2, 0 -8 Z" fill="#4ADE80"/>
+      <circle cx="0" cy="4.5" r="2" fill="#FFF1E8"/>
+    </g>
+    <!-- Claude: Radiating warm sunburst spark -->
+    <g id="ico-claude">
+      <circle cx="0" cy="0" r="13" fill="#1C1206" stroke="#F59E0B" stroke-width="1.4"/>
+      <g stroke="#F59E0B" stroke-width="2" stroke-linecap="round">
+        <line x1="0" y1="-8.5" x2="0" y2="-3"/>
+        <line x1="0" y1="3" x2="0" y2="8.5"/>
+        <line x1="-8.5" y1="0" x2="-3" y2="0"/>
+        <line x1="3" y1="0" x2="8.5" y2="0"/>
+        <line x1="-6" y1="-6" x2="-2.1" y2="-2.1"/>
+        <line x1="2.1" y1="2.1" x2="6" y2="6"/>
+        <line x1="6" y1="-6" x2="2.1" y2="-2.1"/>
+        <line x1="-2.1" y1="2.1" x2="-6" y2="6"/>
+      </g>
+      <circle cx="0" cy="0" r="2.2" fill="#FACC15"/>
+    </g>
+    <!-- GPT: Hexagonal 6-petal rosette knot -->
+    <g id="ico-gpt">
+      <circle cx="0" cy="0" r="13" fill="#071822" stroke="#38BDF8" stroke-width="1.4"/>
+      <g fill="none" stroke="#38BDF8" stroke-width="1.45" stroke-linejoin="round">
+        <polygon points="0,-7.5 6.5,-3.7 6.5,3.7 0,7.5 -6.5,3.7 -6.5,-3.7"/>
+        <line x1="0" y1="-7.5" x2="0" y2="0"/>
+        <line x1="6.5" y1="3.7" x2="0" y2="0"/>
+        <line x1="-6.5" y1="3.7" x2="0" y2="0"/>
+        <circle cx="0" cy="0" r="2.6" fill="#071822" stroke="#38BDF8" stroke-width="1.3"/>
+      </g>
+    </g>
+    <!-- Groq: LPU chip hex + speed bolt -->
+    <g id="ico-groq">
+      <circle cx="0" cy="0" r="13" fill="#170B24" stroke="#C084FC" stroke-width="1.4"/>
+      <polygon points="0,-8.5 7.4,-4.2 7.4,4.2 0,8.5 -7.4,4.2 -7.4,-4.2" fill="none" stroke="#C084FC" stroke-width="1.4"/>
+      <path d="M 1.5 -5.5 L -3.5 0.5 L 0.5 0.5 L -1.5 5.5 L 3.5 -0.5 L -0.5 -0.5 Z" fill="#C084FC"/>
+    </g>
   </defs>
 
   <style>
@@ -16,10 +55,8 @@
     .bob2 { animation: bob 2.8s ease-in-out 0.7s infinite; }
     .bob3 { animation: bob 2.8s ease-in-out 1.4s infinite; }
     .bob4 { animation: bob 2.8s ease-in-out 2.1s infinite; }
-    .ring { animation: ringPulse 2.4s ease-out infinite; }
     .beam { stroke-dasharray: 6 10; animation: beamFlow 1.1s linear infinite; }
     @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
-    @keyframes ringPulse { 0% { opacity: 0.9; transform: scale(0.8); } 100% { opacity: 0.25; transform: scale(1.15); } }
     @keyframes beamFlow { to { stroke-dashoffset: -32; } }
     @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
   </style>
@@ -38,17 +75,15 @@
   <rect x="772" y="46" width="196" height="6" rx="3" fill="#C084FC"/>
 
   <!-- Left: 3D Isometric Arena Preview -->
-  <g transform="translate(260, 148)">
-    <!-- Isometric tiles (4x4 showcase slice) -->
-    <!-- Row 0 -->
+  <g transform="translate(250, 152)">
     <polygon points="0,-54 44,-32 0,-10 -44,-32" fill="#4ADE80" fill-opacity="0.25" stroke="#4ADE80"/>
     <polygon points="44,-32 88,-10 44,12 0,-10" fill="#4ADE80" fill-opacity="0.35" stroke="#4ADE80"/>
     <polygon points="88,-10 132,12 88,34 44,12" fill="#38BDF8" fill-opacity="0.28" stroke="#38BDF8"/>
-    <!-- Row 1 -->
+
     <polygon points="-44,-32 0,-10 -44,12 -88,-10" fill="#F59E0B" fill-opacity="0.25" stroke="#F59E0B"/>
     <polygon points="0,-10 44,12 0,34 -44,12" fill="#0B1A11" stroke="#1F7A45"/>
     <polygon points="44,12 88,34 44,56 0,34" fill="#C084FC" fill-opacity="0.28" stroke="#C084FC"/>
-    <!-- Row 2 -->
+
     <polygon points="-88,-10 -44,12 -88,34 -132,12" fill="#F59E0B" fill-opacity="0.35" stroke="#F59E0B"/>
     <polygon points="-44,12 0,34 -44,56 -88,34" fill="#0B1A11" stroke="#1F7A45"/>
     <polygon points="0,34 44,56 0,78 -44,56" fill="#C084FC" fill-opacity="0.22" stroke="#C084FC"/>
@@ -58,38 +93,45 @@
     <polygon points="0,34 44,12 44,-12 0,10" fill="#060D08" stroke="#1F7A45"/>
     <polygon points="0,-34 44,-12 0,10 -44,-12" fill="#13301F" stroke="#4ADE80" stroke-width="1.4"/>
 
-    <!-- Laser Beam between Antigravity & GPT -->
-    <line x1="22" y1="-28" x2="86" y2="-4" stroke="#4ADE80" stroke-width="2" class="beam" filter="url(#glow)"/>
+    <!-- Beam -->
+    <line x1="22" y1="-32" x2="86" y2="-8" stroke="#4ADE80" stroke-width="2" class="beam" filter="url(#glow)"/>
 
-    <!-- Agent Avatars -->
-    <g class="bob1" transform="translate(22, -32)">
-      <polygon points="0,-13 10,-2 6,8 -6,8 -10,-2" fill="#4ADE80" stroke="#FFF" stroke-width="1.2"/>
-      <text x="0" y="-17" text-anchor="middle" fill="#4ADE80" font-size="9.5" font-weight="700" class="mono">ANTIGRAVITY</text>
+    <!-- Agent Emblems Floating on Isometric Tiles -->
+    <g class="bob1" transform="translate(22, -34)">
+      <use href="#ico-antigravity" filter="url(#glow)"/>
+      <text x="0" y="-18" text-anchor="middle" fill="#4ADE80" font-size="9.5" font-weight="700" class="mono">ANTIGRAVITY</text>
     </g>
-    <g class="bob2" transform="translate(-88, -6)">
-      <polygon points="0,-13 10,-2 6,8 -6,8 -10,-2" fill="#F59E0B"/>
-      <text x="0" y="-17" text-anchor="middle" fill="#F59E0B" font-size="9.5" font-weight="700" class="mono">CLAUDE</text>
+    <g class="bob2" transform="translate(-88, -10)">
+      <use href="#ico-claude"/>
+      <text x="0" y="-18" text-anchor="middle" fill="#F59E0B" font-size="9.5" font-weight="700" class="mono">CLAUDE</text>
     </g>
-    <g class="bob3" transform="translate(88, -4)">
-      <polygon points="0,-13 10,-2 6,8 -6,8 -10,-2" fill="#38BDF8"/>
-      <text x="0" y="-17" text-anchor="middle" fill="#38BDF8" font-size="9.5" font-weight="700" class="mono">GPT</text>
+    <g class="bob3" transform="translate(88, -8)">
+      <use href="#ico-gpt"/>
+      <text x="0" y="-18" text-anchor="middle" fill="#38BDF8" font-size="9.5" font-weight="700" class="mono">GPT</text>
     </g>
-    <g class="bob4" transform="translate(44, 32)">
-      <polygon points="0,-13 10,-2 6,8 -6,8 -10,-2" fill="#C084FC"/>
-      <text x="0" y="21" text-anchor="middle" fill="#C084FC" font-size="9.5" font-weight="700" class="mono">GROQ</text>
+    <g class="bob4" transform="translate(44, 30)">
+      <use href="#ico-groq"/>
+      <text x="0" y="25" text-anchor="middle" fill="#C084FC" font-size="9.5" font-weight="700" class="mono">GROQ</text>
     </g>
   </g>
 
-  <!-- Right: Roster & CTA -->
-  <text x="510" y="92" fill="#FFF1E8" font-size="16" font-weight="700" class="sans">CONTEXT CORE // 3D Agent Territory War</text>
-  <text x="510" y="114" fill="#CFEBD9" font-size="12" class="sans">Battle on an 8×8 3D isometric neural grid. Claim tiles, grab shards,</text>
-  <text x="510" y="131" fill="#CFEBD9" font-size="12" class="sans">dodge Hallucination Storms, and unleash each agent's signature ult:</text>
+  <!-- Right: Roster with Icons & CTA -->
+  <text x="485" y="88" fill="#FFF1E8" font-size="16" font-weight="700" class="sans">CONTEXT CORE // 3D Agent Territory War</text>
+  <text x="485" y="109" fill="#CFEBD9" font-size="12" class="sans">Battle on an 8×8 3D isometric neural grid. Claim tiles, grab shards,</text>
+  <text x="485" y="125" fill="#CFEBD9" font-size="12" class="sans">dodge Hallucination Storms, and unleash each agent's signature ult:</text>
 
-  <text x="510" y="158" fill="#4ADE80" font-size="11.5" class="mono">● ANTIGRAVITY  Subagent Fork (2x autonomous drones)</text>
-  <text x="510" y="176" fill="#F59E0B" font-size="11.5" class="mono">● CLAUDE       200K Context Bastion (shield + territory nova)</text>
-  <text x="510" y="194" fill="#38BDF8" font-size="11.5" class="mono">● GPT          Reasoning Chain (multi-target lightning)</text>
-  <text x="510" y="212" fill="#C084FC" font-size="11.5" class="mono">● GROQ         800 tok/s Phase Blink (warp strike)</text>
+  <g transform="translate(496, 146) scale(0.66)"><use href="#ico-antigravity"/></g>
+  <text x="514" y="150" fill="#4ADE80" font-size="11.5" class="mono">ANTIGRAVITY  Subagent Fork (2x autonomous drones)</text>
 
-  <rect x="706" y="222" width="262" height="34" rx="8" fill="#13301F" stroke="#4ADE80" stroke-width="1.5" filter="url(#glow)"/>
-  <text x="837" y="244" text-anchor="middle" fill="#4ADE80" font-size="12" font-weight="700" class="mono">▶ ENTER 3D AGENT ARENA</text>
+  <g transform="translate(496, 166) scale(0.66)"><use href="#ico-claude"/></g>
+  <text x="514" y="170" fill="#F59E0B" font-size="11.5" class="mono">CLAUDE       200K Context Bastion (shield + territory nova)</text>
+
+  <g transform="translate(496, 186) scale(0.66)"><use href="#ico-gpt"/></g>
+  <text x="514" y="190" fill="#38BDF8" font-size="11.5" class="mono">GPT          Reasoning Chain (multi-target lightning)</text>
+
+  <g transform="translate(496, 206) scale(0.66)"><use href="#ico-groq"/></g>
+  <text x="514" y="210" fill="#C084FC" font-size="11.5" class="mono">GROQ         800 tok/s Phase Blink (warp strike)</text>
+
+  <rect x="706" y="224" width="262" height="34" rx="8" fill="#13301F" stroke="#4ADE80" stroke-width="1.5" filter="url(#glow)"/>
+  <text x="837" y="246" text-anchor="middle" fill="#4ADE80" font-size="12" font-weight="700" class="mono">▶ ENTER 3D AGENT ARENA</text>
 </svg>

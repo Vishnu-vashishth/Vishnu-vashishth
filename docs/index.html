@@ -464,6 +464,86 @@
         return counts;
       }
 
+      const AGENT_SVGS = {
+        antigravity: `<svg width="18" height="18" viewBox="-14 -14 28 28"><circle r="12" fill="#081A10" stroke="#4ADE80" stroke-width="1.6"/><path d="M 0 -8 C 3 -2, 6 4, 8 7 L 4 7 C 2.5 4, 1.2 1.5, 0 -1.5 C -1.2 1.5, -2.5 4, -4 7 L -8 7 C -6 4, -3 -2, 0 -8 Z" fill="#4ADE80"/><circle cy="4.5" r="2" fill="#FFF1E8"/></svg>`,
+        claude: `<svg width="18" height="18" viewBox="-14 -14 28 28"><circle r="12" fill="#1C1206" stroke="#F59E0B" stroke-width="1.6"/><g stroke="#F59E0B" stroke-width="2.1" stroke-linecap="round"><line y1="-8" y2="-3"/><line y1="3" y2="8"/><line x1="-8" x2="-3"/><line x1="3" x2="8"/><line x1="-5.6" y1="-5.6" x2="-2" y2="-2"/><line x1="2" y1="2" x2="5.6" y2="5.6"/><line x1="5.6" y1="-5.6" x2="2" y2="-2"/><line x1="-2" y1="2" x2="-5.6" y2="5.6"/></g><circle r="2.2" fill="#FACC15"/></svg>`,
+        gpt: `<svg width="18" height="18" viewBox="-14 -14 28 28"><circle r="12" fill="#071822" stroke="#38BDF8" stroke-width="1.6"/><g fill="none" stroke="#38BDF8" stroke-width="1.5" stroke-linejoin="round"><polygon points="0,-7.5 6.5,-3.7 6.5,3.7 0,7.5 -6.5,3.7 -6.5,-3.7"/><line y1="-7.5" y2="0"/><line x1="6.5" y1="3.7" x2="0" y2="0"/><line x1="-6.5" y1="3.7" x2="0" y2="0"/><circle r="2.4" fill="#071822"/></g></svg>`,
+        groq: `<svg width="18" height="18" viewBox="-14 -14 28 28"><circle r="12" fill="#170B24" stroke="#C084FC" stroke-width="1.6"/><polygon points="0,-8 7,-4 7,4 0,8 -7,4 -7,-4" fill="none" stroke="#C084FC" stroke-width="1.5"/><path d="M 1.5 -5.2 L -3.3 0.5 L 0.5 0.5 L -1.5 5.2 L 3.3 -0.5 L -0.5 -0.5 Z" fill="#C084FC"/></svg>`,
+      };
+
+      function drawAgentIcon(id, cx, cy, r, col, isHuman) {
+        ctx.save();
+        ctx.translate(cx, cy);
+        // Circular holo-badge base
+        ctx.fillStyle = id === 'antigravity' ? '#081a10' : id === 'claude' ? '#1c1206' : id === 'gpt' ? '#071822' : '#170b24';
+        ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = isHuman ? '#ffffff' : col;
+        ctx.lineWidth = isHuman ? 2.4 : 1.7;
+        ctx.stroke();
+
+        const s = r / 13;
+        ctx.scale(s, s);
+        if (id === 'antigravity') {
+          ctx.fillStyle = col;
+          ctx.beginPath();
+          ctx.moveTo(0, -8);
+          ctx.bezierCurveTo(3, -2, 6, 4, 8, 7);
+          ctx.lineTo(4, 7);
+          ctx.quadraticCurveTo(1.5, 2, 0, -1.5);
+          ctx.quadraticCurveTo(-1.5, 2, -4, 7);
+          ctx.lineTo(-8, 7);
+          ctx.bezierCurveTo(-6, 4, -3, -2, 0, -8);
+          ctx.fill();
+          ctx.fillStyle = '#fff1e8';
+          ctx.beginPath(); ctx.arc(0, 4.5, 2, 0, Math.PI * 2); ctx.fill();
+        } else if (id === 'claude') {
+          ctx.strokeStyle = col;
+          ctx.lineWidth = 2.1;
+          ctx.lineCap = 'round';
+          for (let i = 0; i < 8; i++) {
+            const a = (i * Math.PI) / 4;
+            ctx.beginPath();
+            ctx.moveTo(Math.cos(a) * 3, Math.sin(a) * 3);
+            ctx.lineTo(Math.cos(a) * 8.5, Math.sin(a) * 8.5);
+            ctx.stroke();
+          }
+          ctx.fillStyle = '#facc15';
+          ctx.beginPath(); ctx.arc(0, 0, 2.3, 0, Math.PI * 2); ctx.fill();
+        } else if (id === 'gpt') {
+          ctx.strokeStyle = col;
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          for (let i = 0; i < 6; i++) {
+            const a = (i * Math.PI) / 3 - Math.PI / 2;
+            const px = Math.cos(a) * 7.5, py = Math.sin(a) * 7.5;
+            if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+          }
+          ctx.closePath(); ctx.stroke();
+          for (let i = 0; i < 3; i++) {
+            const a = (i * 2 * Math.PI) / 3 - Math.PI / 2;
+            ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(a) * 7.5, Math.sin(a) * 7.5); ctx.stroke();
+          }
+          ctx.fillStyle = '#071822';
+          ctx.beginPath(); ctx.arc(0, 0, 2.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        } else if (id === 'groq') {
+          ctx.strokeStyle = col;
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          for (let i = 0; i < 6; i++) {
+            const a = (i * Math.PI) / 3 - Math.PI / 2;
+            const px = Math.cos(a) * 8.2, py = Math.sin(a) * 8.2;
+            if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+          }
+          ctx.closePath(); ctx.stroke();
+          ctx.fillStyle = col;
+          ctx.beginPath();
+          ctx.moveTo(1.5, -5.2); ctx.lineTo(-3.4, 0.5); ctx.lineTo(0.5, 0.5);
+          ctx.lineTo(-1.5, 5.2); ctx.lineTo(3.4, -0.5); ctx.lineTo(-0.5, -0.5);
+          ctx.closePath(); ctx.fill();
+        }
+        ctx.restore();
+      }
+
       function renderHud() {
         const counts = tileCounts();
         const total = GRID * GRID - PILLARS.size;
@@ -478,8 +558,8 @@
           card.className = 'fighter' + (sel ? ' sel' : '');
           card.style.borderColor = sel ? a.col : '#193b26';
           card.innerHTML = `
-            <div class="f-head" style="color:${a.col}">
-              <span>${a.name} ${sel ? '[YOU]' : '[AI]'}</span>
+            <div class="f-head" style="color:${a.col};align-items:center;">
+              <span style="display:flex;align-items:center;gap:6px;">${AGENT_SVGS[a.id]}<span>${a.name} ${sel ? '[YOU]' : '[AI]'}</span></span>
               <span>${pct}% GRID</span>
             </div>
             <div class="f-kit">${a.ultName}</div>
@@ -780,35 +860,17 @@
           ctx.fillStyle = 'rgba(0,0,0,0.5)';
           ctx.beginPath(); ctx.ellipse(sh.x, sh.y, 14, 7, 0, 0, Math.PI * 2); ctx.fill();
 
-          // Agent Holo-Mech Body
-          ctx.fillStyle = p.col;
-          ctx.beginPath();
-          ctx.moveTo(pos.x, pos.y - 18);
-          ctx.lineTo(pos.x + 13, pos.y - 4);
-          ctx.lineTo(pos.x + 9, pos.y + 10);
-          ctx.lineTo(pos.x - 9, pos.y + 10);
-          ctx.lineTo(pos.x - 13, pos.y - 4);
-          ctx.closePath();
-          ctx.fill();
-          if (p.isHuman) {
-            ctx.strokeStyle = '#ffffff';
-            ctx.lineWidth = 2;
-            ctx.stroke();
-          }
+          // Agent Holo-Mech Emblem Avatar
+          drawAgentIcon(p.id, pos.x, pos.y - 4, p.isHuman ? 17 : 14, p.col, p.isHuman);
           if (p.shield > 0) {
             ctx.strokeStyle = '#facc15';
             ctx.lineWidth = 2;
-            ctx.beginPath(); ctx.arc(pos.x, pos.y - 4, 21, 0, Math.PI * 2); ctx.stroke();
+            ctx.beginPath(); ctx.arc(pos.x, pos.y - 4, 22, 0, Math.PI * 2); ctx.stroke();
           }
-
-          // Label + HP bar
-          ctx.fillStyle = '#040706';
-          ctx.font = 'bold 11px ui-monospace, monospace';
-          ctx.textAlign = 'center';
-          ctx.fillText(p.name[0], pos.x, pos.y + 2);
 
           ctx.fillStyle = p.col;
           ctx.font = 'bold 10.5px ui-monospace, monospace';
+          ctx.textAlign = 'center';
           ctx.fillText(`${p.name}${p.isHuman ? ' ★' : ''}`, pos.x, pos.y - 26);
         }
 
