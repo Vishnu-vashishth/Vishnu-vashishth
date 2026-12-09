@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="245" viewBox="0 0 1000 245" role="img" aria-label="Agent Arena: Claude vs Antigravity vs GPT vs Groq at 03:00 UTC">
+  <defs>
+    <pattern id="sc" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="1.1" fill="#0D1F14" opacity=".55"/>
+    </pattern>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <style>
+    .mono { font-family: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace; }
+    .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+    .wire { stroke-dasharray: 6 10; animation: flow 1.3s linear infinite; }
+    .bob1 { animation: bob 2.6s ease-in-out infinite; }
+    .bob2 { animation: bob 2.6s ease-in-out 0.6s infinite; }
+    .bob3 { animation: bob 2.6s ease-in-out 1.2s infinite; }
+    .bob4 { animation: bob 2.6s ease-in-out 1.8s infinite; }
+    @keyframes flow { to { stroke-dashoffset: -32; } }
+    @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+
+  <rect width="1000" height="245" rx="14" fill="#060A07"/>
+  <rect width="1000" height="245" rx="14" fill="url(#sc)"/>
+  <rect x=".5" y=".5" width="999" height="244" rx="14" fill="none" stroke="#1F7A45"/>
+
+  <text x="32" y="38" fill="#4ADE80" font-size="13" font-weight="700" class="mono">~$ ./agent-arena --fighters=antigravity,claude,gpt,groq</text>
+  <text x="968" y="38" text-anchor="end" fill="#FACC15" font-size="12" class="mono">LIVE MULTI-AGENT SHOWDOWN</text>
+  <line x1="32" y1="52" x2="968" y2="52" stroke="#13301F" stroke-width="1"/>
+
+  <!-- Animated Arena Connections -->
+  <line x1="145" y1="112" x2="855" y2="112" stroke="#13301F" stroke-width="3"/>
+  <line x1="145" y1="112" x2="855" y2="112" stroke="#4ADE80" stroke-width="1.8" class="wire" filter="url(#glow)"/>
+
+  <!-- Fighter 1: Antigravity -->
+  <g class="bob1">
+    <rect x="32" y="74" width="215" height="76" rx="10" fill="#0B1910" stroke="#4ADE80" stroke-width="1.5"/>
+    <circle cx="56" cy="100" r="11" fill="#4ADE80"/>
+    <text x="56" y="104" text-anchor="middle" fill="#060A07" font-size="11" font-weight="700" class="mono">A</text>
+    <text x="78" y="98" fill="#4ADE80" font-size="12.5" font-weight="700" class="mono">ANTIGRAVITY</text>
+    <text x="78" y="114" fill="#CFEBD9" font-size="10.5" class="mono">Parallel Swarm</text>
+    <text x="45" y="136" fill="#5E9C78" font-size="10" class="mono">Skill: 2x Subagent Drones</text>
+  </g>
+
+  <!-- Fighter 2: Claude -->
+  <g class="bob2">
+    <rect x="272" y="74" width="215" height="76" rx="10" fill="#171208" stroke="#F59E0B" stroke-width="1.5"/>
+    <circle cx="296" cy="100" r="11" fill="#F59E0B"/>
+    <text x="296" y="104" text-anchor="middle" fill="#060A07" font-size="11" font-weight="700" class="mono">C</text>
+    <text x="318" y="98" fill="#F59E0B" font-size="12.5" font-weight="700" class="mono">CLAUDE</text>
+    <text x="318" y="114" fill="#CFEBD9" font-size="10.5" class="mono">Constitutional Guard</text>
+    <text x="285" y="136" fill="#B88B4A" font-size="10" class="mono">Skill: +12% SLA &amp; Purify</text>
+  </g>
+
+  <!-- Fighter 3: GPT -->
+  <g class="bob3">
+    <rect x="512" y="74" width="215" height="76" rx="10" fill="#091716" stroke="#2DD4BF" stroke-width="1.5"/>
+    <circle cx="536" cy="100" r="11" fill="#2DD4BF"/>
+    <text x="536" y="104" text-anchor="middle" fill="#060A07" font-size="11" font-weight="700" class="mono">G</text>
+    <text x="558" y="98" fill="#2DD4BF" font-size="12.5" font-weight="700" class="mono">GPT</text>
+    <text x="558" y="114" fill="#CFEBD9" font-size="10.5" class="mono">Speculative Burst</text>
+    <text x="525" y="136" fill="#5EA69D" font-size="10" class="mono">Skill: AOE Queue Clear</text>
+  </g>
+
+  <!-- Fighter 4: Groq -->
+  <g class="bob4">
+    <rect x="752" y="74" width="216" height="76" rx="10" fill="#150D1D" stroke="#C084FC" stroke-width="1.5"/>
+    <circle cx="776" cy="100" r="11" fill="#C084FC"/>
+    <text x="776" y="104" text-anchor="middle" fill="#060A07" font-size="11" font-weight="700" class="mono">Q</text>
+    <text x="798" y="98" fill="#C084FC" font-size="12.5" font-weight="700" class="mono">GROQ</text>
+    <text x="798" y="114" fill="#CFEBD9" font-size="10.5" class="mono">800 tok/s Warp</text>
+    <text x="765" y="136" fill="#9A76C2" font-size="10" class="mono">Skill: Instant Task Dash</text>
+  </g>
+
+  <text x="32" y="201" fill="#CFEBD9" font-size="13" class="sans">Choose an agent and race rival AI bots to resolve webhook bursts, RocksDB faults &amp; Groq edge errors.</text>
+  <rect x="706" y="178" width="262" height="38" rx="8" fill="#13301F" stroke="#4ADE80" stroke-width="1.6"/>
+  <text x="837" y="202" text-anchor="middle" fill="#4ADE80" font-size="12.5" font-weight="700" class="mono">▶ PICK AGENT &amp; PLAY LIVE</text>
+</svg>

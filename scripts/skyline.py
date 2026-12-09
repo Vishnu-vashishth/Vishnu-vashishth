@@ -1,10 +1,8 @@
-"""3D Contribution Skyline generator for Vishnu Vashishth.
+"""Modern vector 3D Contribution Skyline generator for Vishnu Vashishth.
 
-Fetches public + private contribution calendar counts from GitHub's profile
-calendar endpoint (no PAT required when private contributions are shown on the
-profile), renders slowly rotating 3D isometric skylines (desktop + -narrow),
-writes docs/skyline/data.json for the interactive WebGL/Canvas 3D explorer,
-and refreshes the <!-- skyline:start --> ... <!-- skyline:end --> block in README.md.
+Uses crisp high-DPI monospace/sans SVG typography (never tiny bitmap text),
+keeps every pin full-height at t=0 for static/reduced-motion safety, and writes
+docs/skyline/data.json + art/skyline/*.svg + README.md range cards.
 """
 
 import datetime
@@ -17,13 +15,19 @@ import time
 import urllib.error
 import urllib.request
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from retro_kit import P, Text, frame, scanlines  # noqa: E402
-
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RAW = "https://raw.githubusercontent.com/Vishnu-vashishth/Vishnu-vashishth/main"
 PAGE = "https://vishnu-vashishth.github.io/Vishnu-vashishth/skyline/"
 DATA_PATH = os.environ.get("SKYLINE_DATA", os.path.join(ROOT, "docs", "skyline", "data.json"))
+
+BG = "#060A07"
+BORDER = "#13301F"
+EDGE = "#1F7A45"
+GRN = "#4ADE80"
+AMB = "#FACC15"
+DIM = "#5E9C78"
+TXT = "#CFEBD9"
+MONO = "ui-monospace,'SF Mono','JetBrains Mono',Menlo,Consolas,monospace"
 LEVELS = ["#13301F", "#1F7A45", "#2EA043", "#4ADE80", "#FACC15"]
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
@@ -45,9 +49,7 @@ def _get(url, accept="text/html", tries=4):
             if attempt == tries - 1:
                 raise
             reason = str(exc)
-        wait = 4 * 2 ** attempt
-        print(f"{url}: {reason}, retrying in {wait}s")
-        time.sleep(wait)
+        time.sleep(4 * 2 ** attempt)
     raise RuntimeError("unreachable")
 
 
@@ -104,29 +106,24 @@ def fetch_all(user, previous=None):
         if len(latest) < 300:
             raise ValueError(f"calendar parse found only {len(latest)} days")
         today = max(latest)
-    except Exception as exc:
-        print("default calendar failed:", exc, "- using yearly calendars")
+    except Exception:
         latest, today = {}, datetime.datetime.now(datetime.timezone.utc).date().isoformat()
     this_year = int(today[:4])
     first_year = int(min(previous)[:4]) if previous else this_year - 3
     try:
         created = json.loads(_get(f"https://api.github.com/users/{user}", "application/vnd.github+json"))["created_at"]
         first_year = int(created[:4])
-    except Exception as exc:
-        print("could not read account creation date:", exc)
+    except Exception:
+        pass
 
     days = {}
     for year in range(first_year, this_year + 1):
         try:
-            if profile_tok:
-                got = fetch_graphql_year(user, year, profile_tok)
-            else:
-                got = parse_calendar(_get(f"{base}?from={year}-01-01&to={year}-12-31"))
+            got = fetch_graphql_year(user, year, profile_tok) if profile_tok else parse_calendar(_get(f"{base}?from={year}-01-01&to={year}-12-31"))
             days.update({d: c for d, c in got.items() if d.startswith(str(year))})
-        except Exception as exc:
+        except Exception:
             if year == this_year and not latest and not profile_tok:
-                raise RuntimeError("no fresh numbers for current year") from exc
-            print("year", year, "failed:", exc)
+                raise
             days.update({d: c for d, c in previous.items() if d.startswith(str(year))})
     if not profile_tok:
         days.update(latest)
@@ -165,8 +162,7 @@ def level_of(c, maxc):
 
 
 def render(rows, heading, note, narrow=False):
-    W, H = (440, 0) if narrow else (860, 410)
-    T = Text("g")
+    W, H = (460, 0) if narrow else (1000, 400)
     st = stats(rows)
     first = datetime.date.fromisoformat(rows[0][0])
     offset = (first.weekday() + 1) % 7
@@ -174,21 +170,20 @@ def render(rows, heading, note, narrow=False):
     nweeks = cells[-1][0] + 1
     maxc = max([c for *_, c, _ in cells] + [1])
     small = nweeks <= 16
-    sp = min(32.0 if narrow else 46.0, (340.0 if narrow else 650.0) / max(nweeks - 1, 1))
+    sp = min(34.0 if narrow else 48.0, (360.0 if narrow else 740.0) / max(nweeks - 1, 1))
     sz = sp if small else sp * 1.48
     k = round(min(1.0, sp / 12.0), 2)
     squash = 0.44
-    cx, cy = W // 2, 266 if small else 260
-    sway = (-24, 18) if small else (-13, 9)
+    cx, cy = W // 2, 266 if small else 258
+    sway = (-22, 16) if small else (-12, 8)
     dur = 16
+    spline = ".45 0 .55 1;.45 0 .55 1"
 
     def fx(w):
         return (w - (nweeks - 1) / 2) * sp
 
     def fz(d):
         return (d - 3) * sz
-
-    spline = ".45 0 .55 1;.45 0 .55 1"
 
     def turning(inner, sign=1):
         a, b = sway[0] * sign, sway[1] * sign
@@ -203,8 +198,7 @@ def render(rows, heading, note, narrow=False):
 
     tile = max(3.0, min(sp * 0.42, 12.0))
     floor_empty, floor_lit, pins, labels, ticks = [], [], [], [], []
-
-    need = max(3, math.ceil(44 / sp))
+    need = max(3, math.ceil(46 / sp))
     every = math.ceil(need / 4.35)
     marks, last_month = [], None
     for w in range(nweeks):
@@ -225,15 +219,15 @@ def render(rows, heading, note, narrow=False):
         x, z = fx(w), fz(6) + 0.8 * sz
         ticks.append(f"M{x:.1f} {z - 0.3 * sz:.1f}v{0.3 * sz:.1f}")
         labels.append(
-            f'<g transform="translate({x:.1f} {z:.1f})">{upright(T(MONTHS[m - 1], 0, 2, P["muted"], 2, "middle"))}</g>'
+            f'<g transform="translate({x:.1f} {z:.1f})">{upright(f"<text x=\"0\" y=\"12\" text-anchor=\"middle\" fill=\"{DIM}\" font-size=\"11\" class=\"m\">{MONTHS[m - 1]}</text>")}</g>'
         )
 
     def pin_h(c):
-        return (14 + (116 if not small else 102) * (c / maxc) ** 0.6) * (0.82 if narrow else 1)
+        return (14 + (116 if not small else 100) * (c / maxc) ** 0.6) * (0.82 if narrow else 1)
 
     mid = math.radians(sum(sway) / 2)
     order = sorted(cells, key=lambda c: fx(c[0]) * math.sin(mid) + fz(c[1]) * math.cos(mid))
-    bw, cw, gw = 3.2 * k, 7.2 * k, 12 * k
+    bw, cw, gw = 3.4 * k, 7.4 * k, 12 * k
     for w, d, c, _ in order:
         x, z = fx(w), fz(d)
         if c == 0:
@@ -241,52 +235,32 @@ def render(rows, heading, note, narrow=False):
             continue
         lv = level_of(c, maxc)
         col = LEVELS[lv]
-        floor_lit.append(
-            f'<rect x="{x - tile / 2:.1f}" y="{z - tile / 2:.1f}" width="{tile:.1f}" height="{tile:.1f}" fill="{col}" fill-opacity=".55"/>'
-        )
+        floor_lit.append(f'<rect x="{x - tile / 2:.1f}" y="{z - tile / 2:.1f}" width="{tile:.1f}" height="{tile:.1f}" fill="{col}" fill-opacity=".55"/>')
         h = pin_h(c)
-        # Pins start full-height at t=0 so reduced-motion / static readers always see the full skyline.
         bar = f'<rect x="{-bw / 2:g}" y="{-h:.1f}" width="{bw:g}" height="{h:.1f}" fill="url(#bar{lv})"/>'
         cap = f'<rect x="{-cw / 2:g}" y="{-h - 2:.1f}" width="{cw:g}" height="3" fill="{col}"/>'
-        glow = f'<rect x="{-gw / 2:g}" y="{-h - 3:.1f}" width="{gw:g}" height="5" fill="{col}" fill-opacity=".28"/>'
+        glow = f'<rect x="{-gw / 2:g}" y="{-h - 3:.1f}" width="{gw:g}" height="5" fill="{col}" fill-opacity=".26"/>'
         pins.append(f'<g transform="translate({x:.1f} {z:.1f})">{upright(glow + bar + cap)}</g>')
 
     px0, pz0 = fx(0) - sp * 0.7, fz(0) - sz * 0.7
     pw, pd = nweeks * sp + sp * 0.4, 7 * sz + sz * 0.4
-    plate = (
-        f'<rect x="{px0:.1f}" y="{pz0:.1f}" width="{pw:.1f}" height="{pd:.1f}" '
-        f'fill="#09150E" stroke="{P["edge"]}" stroke-width="1.5"/>'
-    )
-    world = (
-        plate
-        + f'<path d="{"".join(floor_empty)}" fill="{P["dim"]}" opacity=".75"/>'
-        + "".join(floor_lit)
-        + f'<path d="{"".join(ticks)}" stroke="{P["edge"]}" stroke-width="1"/>'
-        + "".join(pins)
-        + "".join(labels)
-    )
+    plate = f'<rect x="{px0:.1f}" y="{pz0:.1f}" width="{pw:.1f}" height="{pd:.1f}" rx="4" fill="#09150E" stroke="{EDGE}" stroke-width="1.4"/>'
+    world = plate + f'<path d="{"".join(floor_empty)}" fill="{BORDER}" opacity=".75"/>' + "".join(floor_lit) + f'<path d="{"".join(ticks)}" stroke="{EDGE}" stroke-width="1"/>' + "".join(pins) + "".join(labels)
 
     num = f"{st['total']:,}"
-    hx = 22 if narrow else 30
+    hx = 24 if narrow else 36
     words = f"contribution{'s' if st['total'] != 1 else ''}"
-    head = T(num, hx, 20, P["amber"], 3)
-    bits = [
-        f"{st['active']} active day{'s' if st['active'] != 1 else ''}",
-        f"best streak {st['streak']}d",
-    ]
-    if narrow:
-        head += T(words, hx + T.width(num, 3) + 12, 27, P["white"], 2)
-        head += T(heading, hx, 50, P["green"], 2)
-        for i, bit in enumerate(bits):
-            head += T(bit, hx, 74 + 20 * i, P["text"], 2)
-        head_bottom = 74 + 20 * (len(bits) - 1) + 14
-    else:
-        head += T(f"{words} {heading}", hx + T.width(num, 3) + 14, 27, P["white"], 2)
-        if st["top"][1]:
-            bits.append(f"peak {nice_day(st['top'][0])} ({st['top'][1]})")
-        head += T("  ·  ".join(bits), hx, 56, P["text"], 2)
+    bits = [f"{st['active']} active days", f"best streak {st['streak']}d"]
+    if st["top"][1] and not narrow:
+        bits.append(f"peak {nice_day(st['top'][0])} ({st['top'][1]})")
 
     if narrow:
+        head = (
+            f'<text x="{hx}" y="42" fill="{AMB}" font-size="24" font-weight="700" class="m">{num}</text>'
+            f'<text x="{hx}" y="62" fill="{TXT}" font-size="12" class="m">{words} {heading}</text>'
+            f'<text x="{hx}" y="82" fill="{DIM}" font-size="11" class="m">{" · ".join(bits)}</text>'
+        )
+
         def sy(a, x, z):
             return squash * (x * math.sin(a) + z * math.cos(a))
 
@@ -299,44 +273,45 @@ def render(rows, heading, note, narrow=False):
                 for z in (pz0, pz0 + pd):
                     top, bottom = min(top, sy(a, x, z)), max(bottom, sy(a, x, z))
             for w, _ in kept:
-                bottom = max(bottom, sy(a, fx(w), fz(6) + 0.8 * sz) + 16)
-        cy = round(head_bottom + 18 - top)
-        H = round(cy + bottom + 14 + 34)
+                bottom = max(bottom, sy(a, fx(w), fz(6) + 0.8 * sz) + 18)
+        cy = round(106 - top)
+        H = round(cy + bottom + 48)
+    else:
+        head = (
+            f'<text x="{hx}" y="46" fill="{AMB}" font-size="26" font-weight="700" class="m">{num}</text>'
+            f'<text x="{hx + len(num) * 16 + 10}" y="46" fill="{TXT}" font-size="13.5" class="m">{words} {heading}</text>'
+            f'<text x="{hx}" y="68" fill="{DIM}" font-size="11.5" class="m">{"  ·  ".join(bits)}</text>'
+        )
 
-    lx = W - hx - (T.width("less", 2) + 5 * 16 + T.width("more", 2) + 20)
-    legend = T("less", lx, H - 32, P["muted"], 2)
+    lx = W - hx - 140
+    legend = f'<text x="{lx}" y="{H - 22}" fill="{DIM}" font-size="11" class="m">less</text>'
     for i, col in enumerate(LEVELS):
-        legend += f'<rect x="{lx + T.width("less", 2) + 10 + i * 16}" y="{H - 33}" width="12" height="12" fill="{col}"/>'
-    legend += T("more", lx + T.width("less", 2) + 10 + 5 * 16 + 4, H - 32, P["muted"], 2)
-    hint = "" if narrow else T(note, 30, H - 32, P["green"], 2)
+        legend += f'<rect x="{lx + 34 + i * 15}" y="{H - 32}" width="11" height="11" rx="2" fill="{col}"/>'
+    legend += f'<text x="{lx + 114}" y="{H - 22}" fill="{DIM}" font-size="11" class="m">more</text>'
+    hint = "" if narrow else f'<text x="{hx}" y="{H - 22}" fill="{GRN}" font-size="11.5" class="m">{note}</text>'
 
     defs = (
-        scanlines(W, H)
-        + T.defs()
+        f'<pattern id="sc" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1.1" fill="#0D1F14" opacity=".55"/></pattern>'
         + "".join(
-            f'<linearGradient id="bar{i}" x1="0" y1="1" x2="0" y2="0">'
-            f'<stop offset="0" stop-color="{c}" stop-opacity=".18"/>'
-            f'<stop offset="1" stop-color="{c}"/></linearGradient>'
+            f'<linearGradient id="bar{i}" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="{c}" stop-opacity=".18"/><stop offset="1" stop-color="{c}"/></linearGradient>'
             for i, c in enumerate(LEVELS)
         )
     )
+    css = f".m{{font-family:{MONO}}}"
     body = (
-        frame(2, 2, W - 8, H - 8, P["bg"], P["edge"], shadow=P["black"])
-        + f'<rect x="8" y="8" width="{W - 20}" height="{H - 20}" fill="url(#sc)"/>'
+        f'<rect width="{W}" height="{H}" rx="14" fill="{BG}"/>'
+        f'<rect width="{W}" height="{H}" rx="14" fill="url(#sc)"/>'
+        f'<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="14" fill="none" stroke="{BORDER}"/>'
         + head
         + f'<g transform="translate({cx} {cy}) scale(1 {squash})">{turning(world)}</g>'
         + legend
         + hint
     )
     title = f"{st['total']} contributions {heading}"
-    desc = (
-        f"Rotating 3D skyline of Vishnu's GitHub contributions {heading}: "
-        f"{st['active']} active days, best streak {st['streak']} days."
-    )
+    desc = f"3D skyline of Vishnu's GitHub contributions {heading}: {st['active']} active days, best streak {st['streak']} days."
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" '
-        f'aria-labelledby="t d"><title id="t">{title}</title><desc id="d">{desc}</desc><defs>{defs}</defs>'
-        f'<g shape-rendering="crispEdges">{body}</g></svg>\n'
+        f'aria-labelledby="t d"><title id="t">{title}</title><desc id="d">{desc}</desc><style>{css}</style><defs>{defs}</defs>{body}</svg>\n'
     ), st
 
 
@@ -347,14 +322,12 @@ def ranges(days, today_iso):
         ("last-30-days", "in the last 30 days", series(days, today - datetime.timedelta(days=29), today)),
         ("last-90-days", "in the last 90 days", series(days, today - datetime.timedelta(days=89), today)),
     ]
-    years = sorted({int(d[:4]) for d in days})
-    for y in reversed(years):
+    for y in sorted({int(d[:4]) for d in days}, reverse=True):
         start, end = datetime.date(y, 1, 1), min(datetime.date(y, 12, 31), today)
         rows = series(days, start, end)
         if y < today.year and not any(c for _, c in rows):
             continue
-        label = f"in {y}" if y < today.year else f"in {y} so far"
-        out.append((str(y), label, rows))
+        out.append((str(y), f"in {y}" if y < today.year else f"in {y} so far", rows))
     return out
 
 
@@ -372,17 +345,9 @@ def readme_block(made):
     lines = [
         "<!-- skyline:start -->",
         '<p align="center">',
-        f'  <a href="{PAGE}" title="Open in interactive 3D: orbit, zoom and inspect any date">',
-        *picture(
-            "last-12-months",
-            f'{made[0][2]["total"]} contributions in the last 12 months as a rotating 3D skyline',
-            "    ",
-        ),
+        f'  <a href="{PAGE}" title="Open interactive 3D Skyline: orbit, zoom and inspect any date">',
+        *picture("last-12-months", f'{made[0][2]["total"]} contributions in the last 12 months as a rotating 3D skyline', "    "),
         "  </a>",
-        "</p>",
-        "",
-        '<p align="center">',
-        f'  <a href="{PAGE}" title="Open interactive 3D Skyline Explorer"><img src="{RAW}/art/pixel/btn-3d.svg" alt="Open in 3D" height="30" /></a>',
         "</p>",
         "",
     ]
@@ -390,11 +355,7 @@ def readme_block(made):
     def group(summary, items):
         out = ['<details name="skyline-range">', f"<summary>{summary}</summary>", "<br />"]
         for key, heading, st in items:
-            out += [
-                '<p align="center">',
-                *picture(key, f'{st["total"]} contributions {heading} as a 3D skyline', "  "),
-                "</p>",
-            ]
+            out += ['<p align="center">', *picture(key, f'{st["total"]} contributions {heading} as a 3D skyline', "  "), "</p>"]
         return out + ["</details>", ""]
 
     recent = [m for m in made[1:] if m[0] in labels]
@@ -420,27 +381,19 @@ def main():
     os.makedirs(out_dir, exist_ok=True)
     made = []
     for key, heading, rows in ranges(days, today):
-        note = "click to orbit in 3D ->" if key == "last-12-months" else "open 3D explorer for any range"
+        note = "click to orbit &amp; inspect in 3D →" if key == "last-12-months" else "open 3D explorer for any range"
         for narrow in (False, True):
             svg_text, st = render(rows, heading, note, narrow)
             with open(os.path.join(out_dir, f"{key}{'-narrow' if narrow else ''}.svg"), "w", encoding="utf-8") as fh:
                 fh.write(svg_text)
         made.append((key, heading, st))
-        print(f"{key}: {st['total']} contributions, {st['active']} active days")
 
     start = min(days)
     span = (datetime.date.fromisoformat(today) - datetime.date.fromisoformat(start)).days + 1
-    counts = [
-        days.get((datetime.date.fromisoformat(start) + datetime.timedelta(days=i)).isoformat(), 0)
-        for i in range(span)
-    ]
+    counts = [days.get((datetime.date.fromisoformat(start) + datetime.timedelta(days=i)).isoformat(), 0) for i in range(span)]
     os.makedirs(os.path.dirname(DATA_PATH), exist_ok=True)
     with open(DATA_PATH, "w", encoding="utf-8") as fh:
-        json.dump(
-            {"user": user, "updated": today, "start": start, "total": sum(counts), "counts": counts},
-            fh,
-            separators=(",", ":"),
-        )
+        json.dump({"user": user, "updated": today, "start": start, "total": sum(counts), "counts": counts}, fh, separators=(",", ":"))
         fh.write("\n")
 
     readme = os.environ.get("README", os.path.join(ROOT, "README.md"))

@@ -3,664 +3,620 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
-  <title>3AM: HOLD THE LEDGER — Vishnu Vashishth</title>
+  <title>AGENT ARENA // 03:00 UTC — Vishnu Vashishth</title>
   <style>
     :root {
       --bg: #050906;
-      --panel: #0b150e;
-      --edge: #1f7a45;
+      --panel: #0a140d;
+      --panel2: #0f1f14;
+      --border: #173823;
       --green: #4ade80;
-      --amber: #facc15;
-      --red: #ff004d;
-      --blue: #29adff;
+      --amber: #f59e0b;
+      --yellow: #facc15;
+      --cyan: #38bdf8;
+      --violet: #c084fc;
+      --red: #ff4d6d;
       --text: #cfebd9;
+      --muted: #5e9c78;
     }
     * { box-sizing: border-box; user-select: none; -webkit-user-select: none; }
     body {
       margin: 0;
       min-height: 100vh;
-      background: radial-gradient(circle at 50% 20%, #0d1f14 0%, var(--bg) 70%);
+      background: radial-gradient(circle at 50% 8%, #0d2316 0%, var(--bg) 72%);
       color: var(--text);
-      font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+      font-family: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      padding: 12px;
+      padding: 14px;
       gap: 10px;
     }
-    .topbar {
-      width: min(860px, 100%);
+    .wrap { width: min(1060px, 100%); display: flex; flex-direction: column; gap: 10px; }
+    header {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      align-items: center;
       flex-wrap: wrap;
-      font-size: 12px;
-    }
-    .brand { color: var(--green); font-weight: 700; letter-spacing: 1px; }
-    .links { display: flex; gap: 8px; flex-wrap: wrap; }
-    .btn {
+      gap: 10px;
       background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 16px;
+    }
+    .brand b { color: var(--green); font-size: 14px; letter-spacing: 0.4px; }
+    .brand span { display: block; color: var(--muted); font-size: 11.5px; margin-top: 2px; }
+    .nav { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .btn {
+      background: var(--bg);
       color: var(--text);
-      border: 2px solid var(--edge);
-      padding: 5px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 11px;
       font: inherit;
       font-size: 12px;
       cursor: pointer;
       text-decoration: none;
     }
-    .btn:hover { border-color: var(--green); color: var(--amber); }
-    .cabinet {
-      width: min(860px, 100%);
+    .btn:hover { border-color: var(--green); color: var(--yellow); }
+    .btn.primary { background: var(--green); border-color: var(--green); color: #050906; font-weight: 700; }
+
+    .roster {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    @media (max-width: 780px) { .roster { grid-template-columns: repeat(2, 1fr); } }
+    .agent-card {
+      background: var(--panel);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+      cursor: pointer;
+      transition: transform .1s, border-color .15s, box-shadow .15s;
+    }
+    .agent-card:hover { transform: translateY(-1px); }
+    .agent-card.selected { box-shadow: 0 0 18px rgba(74, 222, 128, 0.16); }
+    .agent-top { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 700; }
+    .agent-skill { font-size: 10.5px; color: var(--muted); margin-top: 3px; }
+    .agent-score { font-size: 15px; font-weight: 700; margin-top: 4px; }
+
+    .arena-wrap {
+      display: grid;
+      grid-template-columns: 1fr 290px;
+      gap: 10px;
+    }
+    @media (max-width: 880px) { .arena-wrap { grid-template-columns: 1fr; } }
+
+    .canvas-box {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      position: relative;
+    }
+    canvas { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #060a07; cursor: crosshair; }
+
+    .side {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .side h3 { margin: 0; font-size: 11.5px; color: var(--green); text-transform: uppercase; letter-spacing: 1px; }
+    .hud-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .stat { background: #060b07; border: 1px solid var(--border); border-radius: 8px; padding: 7px 9px; }
+    .stat .k { font-size: 10px; color: var(--muted); }
+    .stat .v { font-size: 15px; font-weight: 700; color: var(--yellow); margin-top: 2px; }
+    .logs {
+      flex: 1;
+      min-height: 160px;
+      max-height: 230px;
+      overflow-y: auto;
       background: #040705;
-      border: 3px solid var(--edge);
-      box-shadow: 0 0 36px rgba(74, 222, 128, 0.14);
+      border: 1px solid var(--border);
+      border-radius: 8px;
       padding: 8px;
+      font-size: 10.5px;
+      line-height: 1.45;
     }
-    canvas {
-      display: block;
-      width: 100%;
-      height: auto;
-      aspect-ratio: 16 / 9;
-      image-rendering: pixelated;
-      background: #060a07;
-    }
-    .hud-hint {
-      width: min(860px, 100%);
+    .controls-bar {
       display: flex;
       justify-content: space-between;
+      align-items: center;
       flex-wrap: wrap;
       gap: 8px;
-      font-size: 12px;
-      color: #5e9c78;
+      font-size: 11.5px;
+      color: var(--muted);
     }
-    .touch {
-      display: none;
-      width: min(860px, 100%);
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 4px;
-    }
-    .touch-group { display: flex; gap: 10px; }
+    .touch { display: none; gap: 8px; flex-wrap: wrap; justify-content: center; }
     .tbtn {
-      width: 62px;
-      height: 54px;
-      background: var(--panel);
-      border: 2px solid var(--green);
+      padding: 10px 14px;
+      background: var(--panel2);
+      border: 1.5px solid var(--green);
       color: var(--green);
-      font: 700 18px ui-monospace, monospace;
-      border-radius: 6px;
+      border-radius: 8px;
+      font: inherit;
+      font-weight: 700;
       touch-action: none;
     }
-    .tbtn.jump { width: 88px; border-color: var(--amber); color: var(--amber); }
-    .tbtn:active { background: #143320; }
-    @media (pointer: coarse), (max-width: 720px) {
-      .touch { display: flex; }
-    }
+    @media (pointer: coarse), (max-width: 760px) { .touch { display: flex; } }
   </style>
 </head>
 <body>
-  <div class="topbar">
-    <div class="brand">03:00 UTC // 3AM: HOLD THE LEDGER</div>
-    <div class="links">
-      <button class="btn" id="btnMute">SFX: ON [M]</button>
-      <button class="btn" id="btnRestart">RESTART [R]</button>
-      <a class="btn" href="./skyline/">3D SKYLINE</a>
-      <a class="btn" href="https://github.com/Vishnu-vashishth">GITHUB</a>
-    </div>
-  </div>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <b>03:00 UTC // AGENT ARENA: CLAUDE vs ANTIGRAVITY vs GPT vs GROQ</b>
+        <span>Pick an AI agent, race across the distributed cluster, resolve 3am incidents &amp; outscore rival agents</span>
+      </div>
+      <div class="nav">
+        <button class="btn primary" id="btnStart">▶ START 60s SHIFT</button>
+        <button class="btn" id="btnSkill">⚡ ABILITY [Q]</button>
+        <button class="btn" id="btnMute">SFX: ON [M]</button>
+        <a class="btn" href="./skyline/">3D SKYLINE</a>
+        <a class="btn" href="https://github.com/Vishnu-vashishth">GITHUB</a>
+      </div>
+    </header>
 
-  <div class="cabinet">
-    <canvas id="game" width="768" height="432"></canvas>
-  </div>
+    <div class="roster" id="roster"></div>
 
-  <div class="touch" aria-label="Touch controls">
-    <div class="touch-group">
-      <button class="tbtn" id="tLeft">◀</button>
-      <button class="tbtn" id="tRight">▶</button>
+    <div class="arena-wrap">
+      <div class="canvas-box">
+        <canvas id="arena" width="800" height="450"></canvas>
+      </div>
+      <div class="side">
+        <h3>Cluster Telemetry</h3>
+        <div class="hud-grid">
+          <div class="stat"><div class="k">Shift Clock</div><div class="v" id="hTime">60.0s</div></div>
+          <div class="stat"><div class="k">Ledger SLA</div><div class="v" id="hSla" style="color:var(--green)">100%</div></div>
+          <div class="stat"><div class="k">Your Skill CD</div><div class="v" id="hCd">READY</div></div>
+          <div class="stat"><div class="k">Hi-Score</div><div class="v" id="hBest">0</div></div>
+        </div>
+        <h3>Live Agent Event Feed</h3>
+        <div class="logs" id="logs"></div>
+      </div>
     </div>
-    <div class="touch-group">
-      <button class="tbtn jump" id="tJump">JUMP</button>
-    </div>
-  </div>
 
-  <div class="hud-hint">
-    <span>MOVE: ← → / A D · JUMP: SPACE / ↑ / W · MUTE: M</span>
-    <span>BUILT BY VISHNU VASHISHTH · CANVAS + WEB AUDIO (ZERO LIBS)</span>
+    <div class="touch" aria-label="Touch controls">
+      <button class="tbtn" id="tL">◀</button>
+      <button class="tbtn" id="tU">▲</button>
+      <button class="tbtn" id="tD">▼</button>
+      <button class="tbtn" id="tR">▶</button>
+      <button class="tbtn" id="tAct" style="border-color:var(--yellow);color:var(--yellow)">RESOLVE</button>
+      <button class="tbtn" id="tSkill" style="border-color:var(--cyan);color:var(--cyan)">SKILL</button>
+    </div>
+
+    <div class="controls-bar">
+      <span>MOVE: WASD / Arrows (or Click anywhere in Arena) · RESOLVE TASK: SPACE · AGENT SKILL: Q · MUTE: M</span>
+      <span>Built by Vishnu Vashishth · Pure Canvas + Web Audio</span>
+    </div>
   </div>
 
   <script>
     (() => {
-      const canvas = document.getElementById('game');
+      const canvas = document.getElementById('arena');
       const ctx = canvas.getContext('2d');
-      const W = 768, H = 432, GRAV = 0.56;
+      const logsEl = document.getElementById('logs');
+      const rosterEl = document.getElementById('roster');
+      const W = 800, H = 450;
 
-      // ---- 8-bit Web Audio Synth ----
-      let audioCtx = null;
-      let muted = false;
-      function beep(freq, dur = 0.08, type = 'square', slide = null, vol = 0.07) {
+      const AGENTS = [
+        { id: 'antigravity', name: 'ANTIGRAVITY', org: 'DeepMind', color: '#4ade80', speed: 4.3, skill: 'Parallel Swarm (resolves 2 tasks)', cdMax: 360 },
+        { id: 'claude', name: 'CLAUDE', org: 'Anthropic', color: '#f59e0b', speed: 3.9, skill: 'Constitutional Guard (+SLA & purify all)', cdMax: 420 },
+        { id: 'gpt', name: 'GPT', org: 'OpenAI', color: '#2dd4bf', speed: 4.1, skill: 'Speculative Burst (aoe clear radius)', cdMax: 340 },
+        { id: 'groq', name: 'GROQ', org: 'LPU Edge', color: '#c084fc', speed: 5.1, skill: '800 tok/s Dash (instant warp to task)', cdMax: 240 },
+      ];
+
+      const NODES = [
+        { name: 'API GW + λ', x: 135, y: 120 },
+        { name: 'SQS + DLQ', x: 400, y: 95 },
+        { name: 'SETTLEMENT', x: 400, y: 235 },
+        { name: 'ROCKSDB / PG', x: 665, y: 125 },
+        { name: 'LLM ROUTER', x: 145, y: 340 },
+        { name: 'BULLMQ IMG', x: 655, y: 335 },
+      ];
+
+      const TASKS_POOL = [
+        { label: 'DUP_WEBHOOK', pts: 120, col: '#facc15' },
+        { label: 'ROCKS_MANIFEST', pts: 180, col: '#ff4d6d' },
+        { label: 'GROQ_STOP_SEQ', pts: 140, col: '#c084fc' },
+        { label: 'STALE_WRITE', pts: 150, col: '#fb923c' },
+        { label: 'BULLMQ_JOB', pts: 110, col: '#38bdf8' },
+        { label: 'GRPC_SCOPE', pts: 130, col: '#4ade80' },
+      ];
+
+      let audioCtx = null, muted = false;
+      function sfx(freq, dur = 0.08, type = 'triangle', vol = 0.05) {
         if (muted) return;
         try {
           if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
           if (audioCtx.state === 'suspended') audioCtx.resume();
-          const osc = audioCtx.createOscillator();
-          const g = audioCtx.createGain();
-          osc.type = type;
-          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-          if (slide) osc.frequency.exponentialRampToValueAtTime(slide, audioCtx.currentTime + dur);
+          const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+          o.type = type; o.frequency.value = freq;
           g.gain.setValueAtTime(vol, audioCtx.currentTime);
           g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
-          osc.connect(g); g.connect(audioCtx.destination);
-          osc.start(); osc.stop(audioCtx.currentTime + dur);
+          o.connect(g); g.connect(audioCtx.destination);
+          o.start(); o.stop(audioCtx.currentTime + dur);
         } catch {}
       }
-      const sfx = {
-        jump: () => beep(320, 0.11, 'square', 640),
-        coin: () => { beep(784, 0.06, 'square'); setTimeout(() => beep(1046, 0.1, 'square'), 55); },
-        coffee: () => { beep(523, 0.07, 'triangle'); setTimeout(() => beep(659, 0.07, 'triangle'), 60); setTimeout(() => beep(784, 0.12, 'triangle'), 120); },
-        stomp: () => beep(220, 0.12, 'sawtooth', 90),
-        hit: () => beep(160, 0.22, 'sawtooth', 55, 0.1),
-        win: () => [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => beep(f, 0.14, 'square'), i * 95)),
-      };
 
-      // ---- Input ----
+      let selectedId = 'antigravity';
+      let hiScore = Number(localStorage.getItem('vishnu_agent_hi') || 0);
+      let running = false, timeLeft = 60, sla = 100, tick = 0;
+      let players = [], tasks = [], pulses = [], drones = [];
+      let clickTarget = null;
       const keys = {};
-      window.addEventListener('keydown', (e) => {
-        if (['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Space',' '].includes(e.key)) e.preventDefault();
-        keys[e.code] = true;
-        if (e.code === 'KeyM') toggleMute();
-        if (e.code === 'KeyR') startRun();
-        if ((state.screen === 'title' || state.screen === 'gameover' || state.screen === 'victory') && (e.code === 'Space' || e.code === 'Enter')) {
-          startRun();
+
+      function log(msg, col = '#cfebd9') {
+        const d = document.createElement('div');
+        d.style.color = col;
+        d.textContent = msg;
+        logsEl.prepend(d);
+        while (logsEl.children.length > 35) logsEl.lastChild.remove();
+      }
+
+      function renderRoster() {
+        rosterEl.innerHTML = '';
+        for (const a of AGENTS) {
+          const p = players.find((x) => x.id === a.id);
+          const sel = a.id === selectedId;
+          const card = document.createElement('div');
+          card.className = 'agent-card' + (sel ? ' selected' : '');
+          card.style.borderColor = sel ? a.color : '#173823';
+          card.innerHTML = `
+            <div class="agent-top" style="color:${a.color}">
+              <span>${a.name} ${sel ? '[YOU]' : '[BOT]'}</span>
+              <span>${a.org}</span>
+            </div>
+            <div class="agent-skill">${a.skill}</div>
+            <div class="agent-score" style="color:${a.color}">${p ? p.score : 0} pts</div>
+          `;
+          card.onclick = () => {
+            if (!running) { selectedId = a.id; initMatch(false); }
+          };
+          rosterEl.appendChild(card);
         }
+      }
+
+      function initMatch(startNow = true) {
+        running = startNow;
+        timeLeft = 60;
+        sla = 100;
+        tasks = [];
+        pulses = [];
+        drones = [];
+        clickTarget = null;
+        const spawns = [[180, 180], [620, 180], [200, 310], [600, 310]];
+        players = AGENTS.map((a, i) => ({
+          ...a,
+          isHuman: a.id === selectedId,
+          x: spawns[i][0],
+          y: spawns[i][1],
+          score: 0,
+          cd: 0,
+          flash: 0,
+        }));
+        for (let i = 0; i < 4; i++) spawnTask();
+        renderRoster();
+        if (startNow) {
+          sfx(523, 0.08); setTimeout(() => sfx(784, 0.12), 70);
+          log(`>>> Shift started! Playing as ${selectedId.toUpperCase()} vs 3 AI bots.`, '#4ade80');
+        }
+      }
+
+      function spawnTask() {
+        if (tasks.length >= 7) return;
+        const node = NODES[Math.floor(Math.random() * NODES.length)];
+        const tpl = TASKS_POOL[Math.floor(Math.random() * TASKS_POOL.length)];
+        tasks.push({
+          ...tpl,
+          x: node.x + (Math.random() - 0.5) * 90,
+          y: node.y + (Math.random() - 0.5) * 60,
+          ttl: 520,
+          node: node.name,
+        });
+      }
+
+      function resolveNearby(agent, radius = 44) {
+        let hit = false;
+        for (let i = tasks.length - 1; i >= 0; i--) {
+          const t = tasks[i];
+          if (Math.hypot(agent.x - t.x, agent.y - t.y) <= radius) {
+            agent.score += t.pts;
+            agent.flash = 14;
+            pulses.push({ x: t.x, y: t.y, r: 8, col: agent.color, life: 20 });
+            if (agent.isHuman) sfx(880, 0.07);
+            log(`${agent.name} resolved ${t.label} @ ${t.node} (+${t.pts})`, agent.color);
+            tasks.splice(i, 1);
+            hit = true;
+            break;
+          }
+        }
+        return hit;
+      }
+
+      function useSkill(agent) {
+        if (agent.cd > 0 || !running) return;
+        agent.cd = agent.cdMax;
+        agent.flash = 20;
+        if (agent.isHuman) sfx(659, 0.14, 'square');
+
+        if (agent.id === 'antigravity') {
+          // Spawn 2 helper subagent drones
+          const targets = tasks.slice(0, 2);
+          targets.forEach((t) => drones.push({ owner: agent, x: agent.x, y: agent.y, tx: t.x, ty: t.y, life: 45, col: agent.color }));
+          pulses.push({ x: agent.x, y: agent.y, r: 14, col: agent.color, life: 28 });
+          log('ANTIGRAVITY invoked 2 parallel subagents!', agent.color);
+        } else if (agent.id === 'claude') {
+          sla = Math.min(100, sla + 12);
+          let cleared = 0;
+          for (let i = tasks.length - 1; i >= 0 && cleared < 2; i--) {
+            agent.score += tasks[i].pts;
+            pulses.push({ x: tasks[i].x, y: tasks[i].y, r: 10, col: agent.color, life: 24 });
+            tasks.splice(i, 1);
+            cleared += 1;
+          }
+          log('CLAUDE activated Constitutional Guard (+12% SLA & purified tasks)!', agent.color);
+        } else if (agent.id === 'gpt') {
+          pulses.push({ x: agent.x, y: agent.y, r: 22, col: agent.color, life: 26 });
+          let n = 0;
+          for (let i = tasks.length - 1; i >= 0; i--) {
+            if (Math.hypot(agent.x - tasks[i].x, agent.y - tasks[i].y) <= 170) {
+              agent.score += tasks[i].pts;
+              tasks.splice(i, 1);
+              n += 1;
+            }
+          }
+          log(`GPT fired Speculative Burst (${n} tasks resolved)!`, agent.color);
+        } else if (agent.id === 'groq') {
+          if (tasks.length > 0) {
+            const target = tasks.reduce((a, b) => (b.pts > a.pts ? b : a));
+            agent.x = target.x; agent.y = target.y;
+            resolveNearby(agent, 60);
+            log('GROQ warped at 800 tok/s!', agent.color);
+          }
+        }
+      }
+
+      // Input handlers
+      window.addEventListener('keydown', (e) => {
+        if (['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space',' '].includes(e.key)) e.preventDefault();
+        keys[e.code] = true;
+        if (e.code === 'Space') {
+          const me = players.find((p) => p.isHuman);
+          if (me && running) resolveNearby(me, 48);
+        }
+        if (e.code === 'KeyQ') {
+          const me = players.find((p) => p.isHuman);
+          if (me) useSkill(me);
+        }
+        if (e.code === 'KeyM') toggleMute();
       });
       window.addEventListener('keyup', (e) => { keys[e.code] = false; });
 
+      canvas.addEventListener('click', (e) => {
+        if (!running) return;
+        const r = canvas.getBoundingClientRect();
+        clickTarget = {
+          x: ((e.clientX - r.left) / r.width) * W,
+          y: ((e.clientY - r.top) / r.height) * H,
+        };
+      });
+
       function bindTouch(id, code) {
         const el = document.getElementById(id);
-        const on = (e) => { e.preventDefault(); keys[code] = true; if (state.screen !== 'play') startRun(); };
+        const on = (e) => { e.preventDefault(); keys[code] = true; };
         const off = (e) => { e.preventDefault(); keys[code] = false; };
         el.addEventListener('touchstart', on, { passive: false });
         el.addEventListener('touchend', off, { passive: false });
         el.addEventListener('mousedown', on);
         el.addEventListener('mouseup', off);
-        el.addEventListener('mouseleave', off);
       }
-      bindTouch('tLeft', 'ArrowLeft');
-      bindTouch('tRight', 'ArrowRight');
-      bindTouch('tJump', 'Space');
-
-      function toggleMute() {
-        muted = !muted;
-        document.getElementById('btnMute').textContent = `SFX: ${muted ? 'OFF' : 'ON'} [M]`;
-      }
+      bindTouch('tL', 'ArrowLeft'); bindTouch('tR', 'ArrowRight');
+      bindTouch('tU', 'ArrowUp'); bindTouch('tD', 'ArrowDown');
+      document.getElementById('tAct').onclick = () => { const me = players.find((p) => p.isHuman); if (me) resolveNearby(me, 52); };
+      document.getElementById('tSkill').onclick = () => { const me = players.find((p) => p.isHuman); if (me) useSkill(me); };
+      document.getElementById('btnSkill').onclick = () => { const me = players.find((p) => p.isHuman); if (me) useSkill(me); };
+      document.getElementById('btnStart').onclick = () => initMatch(true);
+      function toggleMute() { muted = !muted; document.getElementById('btnMute').textContent = `SFX: ${muted ? 'OFF' : 'ON'} [M]`; }
       document.getElementById('btnMute').onclick = toggleMute;
-      document.getElementById('btnRestart').onclick = () => startRun();
-      canvas.addEventListener('click', () => { if (state.screen !== 'play') startRun(); });
-
-      // ---- 4 Stages ----
-      const LEVELS = [
-        {
-          name: 'STAGE 1 // WEBHOOK STORM',
-          sub: 'Deduplicate Stripe bursts & reach SQS -> SETTLE',
-          width: 1920,
-          platforms: [
-            { x: 0, y: 380, w: 620, h: 52 },
-            { x: 690, y: 380, w: 500, h: 52 },
-            { x: 1260, y: 380, w: 660, h: 52 },
-            { x: 240, y: 290, w: 110, h: 20 },
-            { x: 420, y: 240, w: 100, h: 20, q: 'coffee' },
-            { x: 610, y: 300, w: 90, h: 20 },
-            { x: 860, y: 280, w: 120, h: 20 },
-            { x: 1080, y: 220, w: 110, h: 20, q: 'coffee' },
-            { x: 1360, y: 290, w: 130, h: 20 },
-          ],
-          coins: [[275,254],[310,254],[645,264],[900,244],[935,244],[1410,254],[1445,254]],
-          enemies: [
-            { x: 460, y: 356, min: 340, max: 580, vx: 1.6, label: 'DUP_WH' },
-            { x: 840, y: 356, min: 710, max: 1150, vx: -2.0, label: 'RETRY' },
-            { x: 1450, y: 356, min: 1290, max: 1680, vx: 2.2, label: 'STALE_WR' },
-          ],
-          goal: { x: 1810, y: 296, label: 'SETTLE' },
-        },
-        {
-          name: 'STAGE 2 // ROCKSDB RECOVERY',
-          sub: 'Cross missing MANIFEST gaps & collect WAL shards',
-          width: 2000,
-          platforms: [
-            { x: 0, y: 380, w: 320, h: 52 },
-            { x: 390, y: 340, w: 130, h: 20 },
-            { x: 590, y: 290, w: 140, h: 20 },
-            { x: 800, y: 340, w: 150, h: 20, q: 'coffee' },
-            { x: 1020, y: 270, w: 140, h: 20 },
-            { x: 1230, y: 330, w: 170, h: 20 },
-            { x: 1470, y: 280, w: 140, h: 20 },
-            { x: 1680, y: 380, w: 320, h: 52 },
-          ],
-          coins: [[445,304],[645,254],[1075,234],[1295,294],[1525,244]],
-          enemies: [
-            { x: 650, y: 266, min: 595, max: 705, vx: 1.4, label: 'NO_MAN' },
-            { x: 1300, y: 306, min: 1235, max: 1375, vx: -1.7, label: 'CDF_GAP' },
-            { x: 1740, y: 356, min: 1690, max: 1850, vx: 1.9, label: 'CORRUPT' },
-          ],
-          goal: { x: 1900, y: 296, label: 'REBUILD' },
-        },
-        {
-          name: 'STAGE 3 // LLM EDGE GATEWAY',
-          sub: 'Dodge Groq stop-seq traps & flush bounded logs',
-          width: 2050,
-          platforms: [
-            { x: 0, y: 380, w: 460, h: 52 },
-            { x: 540, y: 320, w: 130, h: 20 },
-            { x: 740, y: 250, w: 150, h: 20, q: 'coffee' },
-            { x: 960, y: 320, w: 220, h: 20 },
-            { x: 1260, y: 260, w: 150, h: 20 },
-            { x: 1490, y: 320, w: 150, h: 20 },
-            { x: 1710, y: 380, w: 340, h: 52 },
-          ],
-          coins: [[595,284],[800,214],[1050,284],[1090,284],[1320,224],[1550,284]],
-          enemies: [
-            { x: 300, y: 356, min: 160, max: 430, vx: 2.1, label: 'GROQ_400' },
-            { x: 1040, y: 296, min: 965, max: 1155, vx: -2.2, label: 'LOG_CAP' },
-            { x: 1320, y: 236, min: 1265, max: 1385, vx: 1.8, label: 'STOP_SEQ' },
-            { x: 1790, y: 356, min: 1720, max: 1900, vx: -2.1, label: 'TIMEOUT' },
-          ],
-          goal: { x: 1940, y: 296, label: 'ROUTE' },
-        },
-        {
-          name: 'STAGE 4 // BOSS: 3AM CHAOS MONKEY',
-          sub: 'Stomp Chaos Monkey 4 times to unlock PROD deploy!',
-          width: 960,
-          platforms: [
-            { x: 0, y: 380, w: 960, h: 52 },
-            { x: 140, y: 285, w: 140, h: 20, q: 'coffee' },
-            { x: 410, y: 230, w: 140, h: 20 },
-            { x: 680, y: 285, w: 140, h: 20 },
-          ],
-          coins: [[190,249],[465,194],[735,249]],
-          enemies: [],
-          boss: { x: 660, y: 324, hp: 4, maxHp: 4, vx: -2.4, vy: 0, cd: 90 },
-          goal: { x: 860, y: 296, label: 'PROD', locked: true },
-        },
-      ];
-
-      let hiScore = Number(localStorage.getItem('vishnu_3am_hi') || 0);
-      let state = { screen: 'title', levelIdx: 0, score: 0, lives: 3, tick: 0 };
-      let player, platforms, coins, enemies, boss, goal, particles, camX, levelObj;
-
-      function startRun() {
-        state = { screen: 'play', levelIdx: 0, score: 0, lives: 3, tick: 0 };
-        loadLevel(0);
-      }
-
-      function loadLevel(idx) {
-        state.levelIdx = idx;
-        levelObj = LEVELS[idx];
-        player = { x: 48, y: 320, w: 24, h: 30, vx: 0, vy: 0, onGround: false, face: 1, invuln: 0, boost: 0 };
-        platforms = levelObj.platforms.map((p) => ({ ...p, used: false }));
-        coins = levelObj.coins.map(([x, y]) => ({ x, y, taken: false }));
-        enemies = levelObj.enemies.map((e) => ({ ...e, w: 26, h: 24, dead: false }));
-        boss = levelObj.boss ? { ...levelObj.boss, w: 48, h: 56, hurt: 0, dead: false, shots: [] } : null;
-        goal = { ...levelObj.goal };
-        particles = [];
-        camX = 0;
-      }
-
-      function spawnBurst(x, y, col, n = 10) {
-        for (let i = 0; i < n; i++) {
-          particles.push({
-            x, y,
-            vx: (Math.random() - 0.5) * 6,
-            vy: -Math.random() * 5 - 1,
-            life: 24 + Math.random() * 14,
-            col,
-          });
-        }
-      }
-
-      function damagePlayer() {
-        if (player.invuln > 0 || player.boost > 0) return;
-        sfx.hit();
-        state.lives -= 1;
-        spawnBurst(player.x + 12, player.y + 14, '#ff004d', 16);
-        if (state.lives <= 0) {
-          state.screen = 'gameover';
-          if (state.score > hiScore) { hiScore = state.score; localStorage.setItem('vishnu_3am_hi', hiScore); }
-        } else {
-          player.x = 48; player.y = 300; player.vx = 0; player.vy = 0; player.invuln = 80;
-        }
-      }
-
-      function rectHit(a, b) {
-        return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
-      }
 
       function update() {
-        state.tick += 1;
-        if (state.screen !== 'play') return;
+        tick += 1;
+        if (!running) return;
 
-        // Player movement
-        const speed = player.boost > 0 ? 5.2 : 4.0;
-        if (keys.ArrowLeft || keys.KeyA) { player.vx = -speed; player.face = -1; }
-        else if (keys.ArrowRight || keys.KeyD) { player.vx = speed; player.face = 1; }
-        else { player.vx *= 0.72; if (Math.abs(player.vx) < 0.2) player.vx = 0; }
+        timeLeft = Math.max(0, timeLeft - 1 / 60);
+        if (tick % 48 === 0) spawnTask();
 
-        if ((keys.Space || keys.ArrowUp || keys.KeyW) && player.onGround) {
-          player.vy = -11.4;
-          player.onGround = false;
-          sfx.jump();
-        }
+        for (const p of players) {
+          if (p.cd > 0) p.cd -= 1;
+          if (p.flash > 0) p.flash -= 1;
 
-        player.vy = Math.min(12, player.vy + GRAV);
-        if (player.invuln > 0) player.invuln -= 1;
-        if (player.boost > 0) player.boost -= 1;
-
-        // Horizontal collision
-        player.x += player.vx;
-        if (player.x < 0) player.x = 0;
-        if (player.x + player.w > levelObj.width) player.x = levelObj.width - player.w;
-        for (const p of platforms) {
-          if (rectHit(player, p)) {
-            if (player.vx > 0) player.x = p.x - player.w;
-            else if (player.vx < 0) player.x = p.x + p.w;
-          }
-        }
-
-        // Vertical collision
-        player.y += player.vy;
-        player.onGround = false;
-        for (const p of platforms) {
-          if (rectHit(player, p)) {
-            if (player.vy > 0) {
-              player.y = p.y - player.h;
-              player.vy = 0;
-              player.onGround = true;
-            } else if (player.vy < 0) {
-              player.y = p.y + p.h;
-              player.vy = 0;
-              if (p.q === 'coffee' && !p.used) {
-                p.used = true;
-                player.boost = 300;
-                state.score += 150;
-                sfx.coffee();
-                spawnBurst(p.x + p.w / 2, p.y, '#facc15', 14);
-              }
+          if (p.isHuman) {
+            let dx = 0, dy = 0;
+            if (keys.ArrowLeft || keys.KeyA) dx -= 1;
+            if (keys.ArrowRight || keys.KeyD) dx += 1;
+            if (keys.ArrowUp || keys.KeyW) dy -= 1;
+            if (keys.ArrowDown || keys.KeyS) dy += 1;
+            if (dx || dy) {
+              clickTarget = null;
+              const len = Math.hypot(dx, dy);
+              p.x += (dx / len) * p.speed;
+              p.y += (dy / len) * p.speed;
+            } else if (clickTarget) {
+              const tx = clickTarget.x - p.x, ty = clickTarget.y - p.y;
+              const d = Math.hypot(tx, ty);
+              if (d < 6) clickTarget = null;
+              else { p.x += (tx / d) * p.speed; p.y += (ty / d) * p.speed; }
             }
-          }
-        }
-
-        if (player.y > H + 40) damagePlayer();
-
-        // Coins
-        for (const c of coins) {
-          if (!c.taken && rectHit(player, { x: c.x, y: c.y, w: 18, h: 18 })) {
-            c.taken = true;
-            state.score += 100;
-            sfx.coin();
-            spawnBurst(c.x + 9, c.y + 9, '#facc15', 8);
-          }
-        }
-
-        // Enemies
-        for (const e of enemies) {
-          if (e.dead) continue;
-          e.x += e.vx;
-          if (e.x < e.min || e.x > e.max) e.vx *= -1;
-          if (rectHit(player, e)) {
-            if (player.vy > 1 && player.y + player.h - player.vy <= e.y + 12) {
-              e.dead = true;
-              player.vy = -8.5;
-              state.score += 200;
-              sfx.stomp();
-              spawnBurst(e.x + 13, e.y + 12, '#4ade80', 14);
-            } else if (player.boost > 0) {
-              e.dead = true;
-              state.score += 200;
-              sfx.stomp();
-              spawnBurst(e.x + 13, e.y + 12, '#facc15', 14);
-            } else {
-              damagePlayer();
-            }
-          }
-        }
-
-        // Boss logic
-        if (boss && !boss.dead) {
-          if (boss.hurt > 0) boss.hurt -= 1;
-          boss.x += boss.vx;
-          if (boss.x < 100 || boss.x > 760) boss.vx *= -1;
-          boss.vy += GRAV;
-          boss.y += boss.vy;
-          if (boss.y >= 324) { boss.y = 324; boss.vy = 0; }
-          if (Math.random() < 0.015 && boss.y === 324) boss.vy = -9.5;
-
-          boss.cd -= 1;
-          if (boss.cd <= 0) {
-            boss.cd = 95;
-            boss.shots.push({ x: boss.x + 16, y: boss.y + 24, vx: player.x < boss.x ? -4.2 : 4.2, w: 14, h: 10 });
-          }
-          for (let i = boss.shots.length - 1; i >= 0; i--) {
-            const s = boss.shots[i];
-            s.x += s.vx;
-            if (s.x < 0 || s.x > levelObj.width) { boss.shots.splice(i, 1); continue; }
-            if (rectHit(player, s)) { boss.shots.splice(i, 1); damagePlayer(); }
-          }
-
-          if (rectHit(player, boss)) {
-            if (player.vy > 1 && player.y + player.h - player.vy <= boss.y + 18 && boss.hurt === 0) {
-              boss.hp -= 1;
-              boss.hurt = 30;
-              player.vy = -9.5;
-              state.score += 350;
-              sfx.stomp();
-              spawnBurst(boss.x + 24, boss.y + 16, '#facc15', 18);
-              if (boss.hp <= 0) {
-                boss.dead = true;
-                goal.locked = false;
-                state.score += 1000;
-                sfx.win();
-                spawnBurst(boss.x + 24, boss.y + 28, '#4ade80', 30);
-              }
-            } else if (boss.hurt === 0) {
-              damagePlayer();
-            }
-          }
-        }
-
-        // Goal check
-        if (!goal.locked && rectHit(player, { x: goal.x, y: goal.y, w: 56, h: 84 })) {
-          state.score += 500;
-          sfx.win();
-          if (state.levelIdx + 1 < LEVELS.length) {
-            loadLevel(state.levelIdx + 1);
+            resolveNearby(p, 32);
           } else {
-            state.screen = 'victory';
-            if (state.score > hiScore) { hiScore = state.score; localStorage.setItem('vishnu_3am_hi', hiScore); }
+            // Autonomous AI Rival Agents
+            if (tasks.length > 0) {
+              let best = tasks[0], bestD = Infinity;
+              for (const t of tasks) {
+                const d = Math.hypot(p.x - t.x, p.y - t.y) - t.pts * 0.2;
+                if (d < bestD) { bestD = d; best = t; }
+              }
+              const tx = best.x - p.x, ty = best.y - p.y;
+              const d = Math.hypot(tx, ty);
+              if (d > 4) { p.x += (tx / d) * (p.speed * 0.72); p.y += (ty / d) * (p.speed * 0.72); }
+              if (d < 28) resolveNearby(p, 32);
+              if (p.cd === 0 && tasks.length >= 4 && Math.random() < 0.012) useSkill(p);
+            }
+          }
+          p.x = Math.max(24, Math.min(W - 24, p.x));
+          p.y = Math.max(24, Math.min(H - 24, p.y));
+        }
+
+        // Drones
+        for (let i = drones.length - 1; i >= 0; i--) {
+          const dr = drones[i];
+          dr.x += (dr.tx - dr.x) * 0.2;
+          dr.y += (dr.ty - dr.y) * 0.2;
+          dr.life -= 1;
+          resolveNearby({ ...dr.owner, x: dr.x, y: dr.y, isHuman: dr.owner.isHuman }, 28);
+          if (dr.life <= 0) drones.splice(i, 1);
+        }
+
+        // Task expiration drains SLA
+        for (let i = tasks.length - 1; i >= 0; i--) {
+          tasks[i].ttl -= 1;
+          if (tasks[i].ttl <= 0) {
+            sla = Math.max(0, sla - 8);
+            log(`! MISSED: ${tasks[i].label} timed out (-8% SLA)`, '#ff4d6d');
+            tasks.splice(i, 1);
           }
         }
 
-        // Particles & Camera
-        for (let i = particles.length - 1; i >= 0; i--) {
-          const pt = particles[i];
-          pt.x += pt.vx; pt.y += pt.vy; pt.vy += 0.25; pt.life -= 1;
-          if (pt.life <= 0) particles.splice(i, 1);
+        for (let i = pulses.length - 1; i >= 0; i--) {
+          pulses[i].r += 2.6;
+          pulses[i].life -= 1;
+          if (pulses[i].life <= 0) pulses.splice(i, 1);
         }
-        const targetCam = Math.max(0, Math.min(levelObj.width - W, player.x - W * 0.38));
-        camX += (targetCam - camX) * 0.16;
+
+        const me = players.find((p) => p.isHuman);
+        if (me && me.score > hiScore) {
+          hiScore = me.score;
+          localStorage.setItem('vishnu_agent_hi', hiScore);
+        }
+
+        if (tick % 10 === 0) renderRoster();
+        document.getElementById('hTime').textContent = `${timeLeft.toFixed(1)}s`;
+        document.getElementById('hSla').textContent = `${sla}%`;
+        document.getElementById('hSla').style.color = sla > 50 ? 'var(--green)' : 'var(--red)';
+        document.getElementById('hCd').textContent = me && me.cd === 0 ? 'READY [Q]' : `${Math.ceil((me ? me.cd : 0) / 60)}s`;
+        document.getElementById('hBest').textContent = hiScore;
+
+        if (timeLeft <= 0 || sla <= 0) {
+          running = false;
+          const ranked = [...players].sort((a, b) => b.score - a.score);
+          log(`=== SHIFT OVER! Winner: ${ranked[0].name} (${ranked[0].score} pts) ===`, '#facc15');
+          sfx(ranked[0].isHuman ? 880 : 220, 0.25);
+        }
       }
 
       function draw() {
-        ctx.fillStyle = '#060a07';
-        ctx.fillRect(0, 0, W, H);
+        ctx.clearRect(0, 0, W, H);
+        ctx.strokeStyle = '#0d1f14';
+        ctx.lineWidth = 1;
+        for (let x = 0; x < W; x += 40) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+        for (let y = 0; y < H; y += 40) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
 
-        // Background stars & server skyline parallax
-        for (let i = 0; i < 28; i++) {
-          const sx = ((i * 97 - camX * 0.15) % W + W) % W;
-          const sy = 46 + (i * 43) % 160;
-          ctx.fillStyle = i % 5 === 0 ? '#facc15' : '#1f7a45';
-          ctx.fillRect(sx, sy, 2, 2);
-        }
-        for (let i = 0; i < 18; i++) {
-          const bx = ((i * 74 - camX * 0.3) % (W + 80) + W + 80) % (W + 80) - 40;
-          const bh = 60 + (i * 37) % 110;
-          ctx.fillStyle = '#0a160e';
-          ctx.fillRect(bx, H - 52 - bh, 52, bh);
-          ctx.fillStyle = (state.tick + i * 9) % 60 < 30 ? '#4ade80' : '#13301f';
-          ctx.fillRect(bx + 10, H - 52 - bh + 12, 4, 4);
+        // Mesh connections
+        ctx.strokeStyle = '#143822';
+        ctx.lineWidth = 2;
+        for (let i = 0; i < NODES.length; i++) {
+          const a = NODES[i], b = NODES[(i + 1) % NODES.length];
+          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
         }
 
-        if (state.screen === 'title') {
-          ctx.fillStyle = '#4ade80';
-          ctx.font = 'bold 34px ui-monospace, monospace';
-          ctx.textAlign = 'center';
-          ctx.fillText('3AM: HOLD THE LEDGER', W / 2, 145);
-          ctx.fillStyle = '#facc15';
-          ctx.font = '16px ui-monospace, monospace';
-          ctx.fillText('SURVIVE WEBHOOK STORMS · RECOVER ROCKSDB · DEPLOY TO PROD', W / 2, 185);
-          ctx.fillStyle = '#cfebd9';
-          ctx.fillText(`HI-SCORE: ${hiScore}`, W / 2, 232);
-          if (Math.floor(state.tick / 25) % 2 === 0) {
-            ctx.fillStyle = '#4ade80';
-            ctx.font = 'bold 20px ui-monospace, monospace';
-            ctx.fillText('[ PRESS SPACE OR CLICK TO START ]', W / 2, 300);
-          }
-          return;
-        }
-
-        ctx.save();
-        ctx.translate(-Math.round(camX), 0);
-
-        // Platforms
-        for (const p of platforms) {
-          ctx.fillStyle = p.q ? (p.used ? '#29332c' : '#facc15') : '#0f2417';
-          ctx.fillRect(p.x, p.y, p.w, p.h);
-          ctx.strokeStyle = p.q && !p.used ? '#ab5236' : '#2ea043';
-          ctx.lineWidth = 2;
-          ctx.strokeRect(p.x + 1, p.y + 1, p.w - 2, p.h - 2);
-          if (p.q && !p.used) {
-            ctx.fillStyle = '#060a07';
-            ctx.font = 'bold 13px ui-monospace, monospace';
-            ctx.textAlign = 'center';
-            ctx.fillText('COFFEE [?]', p.x + p.w / 2, p.y + 15);
-          }
-        }
-
-        // Coins ($)
-        for (const c of coins) {
-          if (c.taken) continue;
-          const bob = Math.sin(state.tick * 0.1 + c.x) * 3;
-          ctx.fillStyle = '#facc15';
-          ctx.fillRect(c.x, c.y + bob, 18, 18);
-          ctx.fillStyle = '#060a07';
-          ctx.font = 'bold 13px ui-monospace, monospace';
-          ctx.textAlign = 'center';
-          ctx.fillText('$', c.x + 9, c.y + bob + 14);
-        }
-
-        // Goal Gate
-        ctx.fillStyle = goal.locked ? '#2a1219' : '#0e2818';
-        ctx.fillRect(goal.x, goal.y, 56, 84);
-        ctx.strokeStyle = goal.locked ? '#ff004d' : '#4ade80';
-        ctx.lineWidth = 3;
-        ctx.strokeRect(goal.x, goal.y, 56, 84);
-        ctx.fillStyle = goal.locked ? '#ff004d' : '#4ade80';
-        ctx.font = 'bold 12px ui-monospace, monospace';
-        ctx.textAlign = 'center';
-        ctx.fillText(goal.locked ? 'LOCKED' : goal.label, goal.x + 28, goal.y + 24);
-
-        // Enemies
-        for (const e of enemies) {
-          if (e.dead) continue;
-          ctx.fillStyle = '#ff004d';
-          ctx.fillRect(e.x, e.y, e.w, e.h);
-          ctx.fillStyle = '#fff1e8';
-          ctx.fillRect(e.x + 4, e.y + 6, 5, 5);
-          ctx.fillRect(e.x + 17, e.y + 6, 5, 5);
-          ctx.fillStyle = '#ff77a8';
-          ctx.font = '10px ui-monospace, monospace';
-          ctx.textAlign = 'center';
-          ctx.fillText(e.label, e.x + e.w / 2, e.y - 5);
-        }
-
-        // Boss
-        if (boss && !boss.dead) {
-          ctx.fillStyle = boss.hurt % 4 > 1 ? '#fff1e8' : '#7e2553';
-          ctx.fillRect(boss.x, boss.y, boss.w, boss.h);
-          ctx.strokeStyle = '#ff004d';
-          ctx.strokeRect(boss.x, boss.y, boss.w, boss.h);
-          ctx.fillStyle = '#facc15';
-          ctx.fillRect(boss.x + 10, boss.y + 14, 8, 8);
-          ctx.fillRect(boss.x + 30, boss.y + 14, 8, 8);
-          ctx.fillStyle = '#ff004d';
+        // Nodes
+        for (const n of NODES) {
+          ctx.fillStyle = 'rgba(11,24,16,0.9)';
+          ctx.strokeStyle = '#1f7a45';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.roundRect(n.x - 56, n.y - 20, 112, 40, 8); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#5e9c78';
           ctx.font = 'bold 11px ui-monospace, monospace';
           ctx.textAlign = 'center';
-          ctx.fillText(`CHAOS MONKEY [${boss.hp}/${boss.maxHp}]`, boss.x + 24, boss.y - 8);
-          for (const s of boss.shots) {
-            ctx.fillStyle = '#ffa300';
-            ctx.fillRect(s.x, s.y, s.w, s.h);
-          }
+          ctx.fillText(n.name, n.x, n.y + 4);
         }
 
-        // Player (Vishnu)
-        if (player.invuln % 6 < 4) {
-          const px = Math.round(player.x), py = Math.round(player.y);
-          ctx.fillStyle = player.boost > 0 ? '#facc15' : '#4ade80';
-          ctx.fillRect(px + 2, py + 12, 20, 12); // hoodie
-          ctx.fillStyle = '#ffccaa';
-          ctx.fillRect(px + 4, py + 2, 16, 10); // face
-          ctx.fillStyle = '#111d35';
-          ctx.fillRect(px + 4, py, 16, 4); // hair
-          ctx.fillStyle = '#060a07';
-          ctx.fillRect(player.face > 0 ? px + 14 : px + 6, py + 6, 3, 3); // eye
-          ctx.fillStyle = '#1d2b53';
-          ctx.fillRect(px + 4, py + 24, 6, 6);
-          ctx.fillRect(px + 14, py + 24, 6, 6);
-        }
-
-        // Particles
-        for (const pt of particles) {
-          ctx.fillStyle = pt.col;
-          ctx.fillRect(pt.x, pt.y, 4, 4);
-        }
-        ctx.restore();
-
-        // Top HUD
-        ctx.fillStyle = 'rgba(6,10,7,0.82)';
-        ctx.fillRect(0, 0, W, 38);
-        ctx.fillStyle = '#4ade80';
-        ctx.font = 'bold 13px ui-monospace, monospace';
-        ctx.textAlign = 'left';
-        ctx.fillText(levelObj.name, 14, 23);
-        ctx.fillStyle = '#facc15';
-        ctx.textAlign = 'center';
-        ctx.fillText(`SCORE ${state.score}${player.boost > 0 ? ' · ☕ CAFFEINATED!' : ''}`, W / 2 + 40, 23);
-        ctx.fillStyle = '#ff004d';
-        ctx.textAlign = 'right';
-        ctx.fillText('♥ '.repeat(Math.max(0, state.lives)).trim(), W - 14, 23);
-
-        // End screens
-        if (state.screen === 'gameover' || state.screen === 'victory') {
-          ctx.fillStyle = 'rgba(5,9,6,0.84)';
-          ctx.fillRect(0, 0, W, H);
+        // Tasks
+        for (const t of tasks) {
+          const pct = t.ttl / 520;
+          ctx.fillStyle = t.col;
+          ctx.beginPath(); ctx.arc(t.x, t.y, 9, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = '#060a07';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+          ctx.fillStyle = t.col;
+          ctx.font = 'bold 10px ui-monospace, monospace';
           ctx.textAlign = 'center';
-          ctx.fillStyle = state.screen === 'victory' ? '#4ade80' : '#ff004d';
-          ctx.font = 'bold 34px ui-monospace, monospace';
-          ctx.fillText(state.screen === 'victory' ? 'LEDGER HELD · DEPLOYED TO PROD!' : '3AM PAGER ALERT · LEDGER DROPPED', W / 2, 165);
-          ctx.fillStyle = '#facc15';
-          ctx.font = '18px ui-monospace, monospace';
-          ctx.fillText(`FINAL SCORE: ${state.score}   ·   HI-SCORE: ${hiScore}`, W / 2, 210);
+          ctx.fillText(t.label, t.x, t.y - 14);
+          ctx.fillStyle = '#13301f';
+          ctx.fillRect(t.x - 16, t.y + 12, 32, 3);
+          ctx.fillStyle = pct < 0.3 ? '#ff4d6d' : t.col;
+          ctx.fillRect(t.x - 16, t.y + 12, 32 * pct, 3);
+        }
+
+        // Drones
+        for (const dr of drones) {
+          ctx.fillStyle = dr.col;
+          ctx.fillRect(dr.x - 5, dr.y - 5, 10, 10);
+        }
+
+        // Pulses
+        for (const pu of pulses) {
+          ctx.strokeStyle = pu.col;
+          ctx.globalAlpha = pu.life / 28;
+          ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.arc(pu.x, pu.y, pu.r, 0, Math.PI * 2); ctx.stroke();
+          ctx.globalAlpha = 1;
+        }
+
+        // Players (AI Agents)
+        for (const p of players) {
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.isHuman ? 14 : 11, 0, Math.PI * 2);
+          ctx.fill();
+          if (p.isHuman) {
+            ctx.strokeStyle = '#fff1e8';
+            ctx.lineWidth = 2.5;
+            ctx.stroke();
+          }
+          ctx.fillStyle = '#060a07';
+          ctx.font = 'bold 10px ui-monospace, monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText(p.name[0], p.x, p.y + 3.5);
+          ctx.fillStyle = p.color;
+          ctx.font = 'bold 10.5px ui-monospace, monospace';
+          ctx.fillText(`${p.name}${p.isHuman ? ' ★' : ''}`, p.x, p.y - 19);
+        }
+
+        if (!running) {
+          ctx.fillStyle = 'rgba(5,9,6,0.76)';
+          ctx.fillRect(0, 0, W, H);
+          const ranked = [...players].sort((a, b) => b.score - a.score);
+          ctx.textAlign = 'center';
+          ctx.fillStyle = '#4ade80';
+          ctx.font = 'bold 26px ui-monospace, monospace';
+          ctx.fillText(timeLeft <= 0 || sla <= 0 ? `WINNER: ${ranked[0].name} (${ranked[0].score} PTS)` : 'AGENT ARENA // 03:00 UTC', W / 2, 175);
           ctx.fillStyle = '#cfebd9';
-          ctx.font = '15px ui-monospace, monospace';
-          ctx.fillText('PRESS SPACE OR CLICK TO PLAY AGAIN', W / 2, 270);
+          ctx.font = '14px ui-monospace, monospace';
+          ctx.fillText('Select CLAUDE, ANTIGRAVITY, GPT, or GROQ above, then click START 60s SHIFT', W / 2, 215);
         }
       }
 
-      function loop() {
-        update();
-        draw();
-        requestAnimationFrame(loop);
-      }
+      initMatch(false);
+      log('Arena ready. Select an Agent card above and click START 60s SHIFT!', '#4ade80');
+      function loop() { update(); draw(); requestAnimationFrame(loop); }
       loop();
     })();
   </script>

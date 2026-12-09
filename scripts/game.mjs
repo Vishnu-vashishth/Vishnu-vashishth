@@ -31,7 +31,6 @@ function pickBotMove(board) {
     if (checkWinner(copy) === 'O') return idx;
   }
 
-  // Block human win 75% of the time so Chaos Monkey stays beatable
   if (Math.random() < 0.75) {
     for (const idx of empty) {
       const copy = [...board];
@@ -45,13 +44,13 @@ function pickBotMove(board) {
 }
 
 function cellMarkdown(val, idx, finished) {
-  if (val === 'X') return '❌';
-  if (val === 'O') return '👾';
+  if (val === 'X') return '⚡';
+  if (val === 'O') return '🟠';
   if (finished) return '⬛';
   const row = Math.floor(idx / 3) + 1;
   const col = (idx % 3) + 1;
   const title = encodeURIComponent(`game:move:${idx}`);
-  const body = encodeURIComponent(`Click "Submit new issue" to play your move at row ${row}, col ${col}!`);
+  const body = encodeURIComponent(`Click "Submit new issue" to deploy Antigravity (⚡) at row ${row}, col ${col}!`);
   return `[⬜](https://github.com/${REPO}/issues/new?title=${title}&body=${body})`;
 }
 
@@ -62,7 +61,7 @@ function renderBoard(state) {
     return `| ${cells.join(' | ')} |`;
   });
 
-  const resetUrl = `https://github.com/${REPO}/issues/new?title=${encodeURIComponent('game:reset')}&body=${encodeURIComponent('Click "Submit new issue" to start a fresh round!')}`;
+  const resetUrl = `https://github.com/${REPO}/issues/new?title=${encodeURIComponent('game:reset')}&body=${encodeURIComponent('Click "Submit new issue" to start a fresh Antigravity vs Claude round!')}`;
   const resetLink = finished ? ` · [**Play Again ↻**](${resetUrl})` : '';
   const { human, bot, draws } = state.scores;
 
@@ -72,7 +71,7 @@ function renderBoard(state) {
     '| :---: | :---: | :---: |',
     ...rows,
     '',
-    `**Status:** ${state.lastMove}${resetLink} · **Score:** Humans \`${human}\` — \`${bot}\` Chaos Monkey (\`${draws}\` draws)`,
+    `**Status:** ${state.lastMove}${resetLink} · **Score:** Antigravity \`${human}\` — \`${bot}\` Claude Bot (\`${draws}\` draws)`,
     '<!-- GAME:END -->',
   ].join('\n');
 }
@@ -84,14 +83,14 @@ if (ISSUE_TITLE === 'game:reset') {
   state.board = Array(9).fill(null);
   state.status = 'playing';
   state.winner = null;
-  state.lastMove = `Board reset by @${ISSUE_USER} — Humans (❌) go first!`;
+  state.lastMove = `Board reset by @${ISSUE_USER} — Antigravity (⚡) goes first!`;
   reply = `Fresh board started by @${ISSUE_USER}!`;
 } else {
   const match = ISSUE_TITLE.match(/^game:move:([0-8])$/);
   if (!match) {
     reply = 'Invalid move command. Use the links on the profile README board.';
   } else if (state.status !== 'playing') {
-    reply = 'This round already ended — click **Play Again** on the README to start a fresh round!';
+    reply = 'This round already ended — click **Play Again** on the README!';
   } else {
     const idx = Number(match[1]);
     if (state.board[idx] !== null) {
@@ -104,14 +103,14 @@ if (ISSUE_TITLE === 'game:reset') {
         state.status = 'won';
         state.winner = 'X';
         state.scores.human += 1;
-        state.lastMove = `@${ISSUE_USER} (❌) defeated 3AM Chaos Monkey!`;
-        reply = `Nice move, @${ISSUE_USER}! Humans win this round.`;
+        state.lastMove = `@${ISSUE_USER} (Antigravity ⚡) out-routed Claude Bot!`;
+        reply = `Nice move, @${ISSUE_USER}! Antigravity (⚡) wins this round.`;
       } else if (outcome === 'draw') {
         state.status = 'draw';
         state.winner = 'draw';
         state.scores.draws += 1;
         state.lastMove = `Draw after @${ISSUE_USER}'s final move!`;
-        reply = `Stalemate after your move, @${ISSUE_USER}!`;
+        reply = `Deadlock after your move, @${ISSUE_USER}!`;
       } else {
         const botIdx = pickBotMove(state.board);
         state.board[botIdx] = 'O';
@@ -121,17 +120,17 @@ if (ISSUE_TITLE === 'game:reset') {
           state.status = 'lost';
           state.winner = 'O';
           state.scores.bot += 1;
-          state.lastMove = `3AM Chaos Monkey (👾) paged @${ISSUE_USER} and won!`;
-          reply = `Chaos Monkey countered at square ${botIdx + 1} and took the round!`;
+          state.lastMove = `Claude Bot (🟠) outsmarted @${ISSUE_USER}!`;
+          reply = `Claude Bot (🟠) countered at square ${botIdx + 1} and took the round!`;
         } else if (outcome === 'draw') {
           state.status = 'draw';
           state.winner = 'draw';
           state.scores.draws += 1;
-          state.lastMove = `Draw! @${ISSUE_USER} held off Chaos Monkey.`;
-          reply = `Chaos Monkey took square ${botIdx + 1} — round ends in a draw!`;
+          state.lastMove = `Draw! @${ISSUE_USER} (⚡) tied Claude Bot (🟠).`;
+          reply = `Claude Bot took square ${botIdx + 1} — round ends in a draw!`;
         } else {
-          state.lastMove = `@${ISSUE_USER} played ❌ → Chaos Monkey countered 👾`;
-          reply = `Move recorded for @${ISSUE_USER}! Chaos Monkey countered at square ${botIdx + 1}. Refresh the profile README to see it!`;
+          state.lastMove = `@${ISSUE_USER} played ⚡ → Claude Bot countered 🟠`;
+          reply = `Move recorded for @${ISSUE_USER}! Claude Bot countered at square ${botIdx + 1}. Refresh the README to see it!`;
         }
       }
     }
