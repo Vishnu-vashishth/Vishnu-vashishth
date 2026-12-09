@@ -16,13 +16,13 @@ Mostly that means **payment infrastructure** and the plumbing around a set of AI
 
 <br/>
 
-## Agent Arena · Interactive Lab
+## Context Core · 3D Agent Arena
 
-### 1. Live Multi-Agent Game: `Claude vs Antigravity vs GPT vs Groq`
-Pick an AI agent (`Antigravity`, `Claude`, `GPT`, or `Groq`) and race rival autonomous bots across a live distributed cluster to settle duplicate webhooks, recover missing RocksDB manifests, and resolve Groq stop-sequence bursts before `03:05 UTC`.
+### 1. Live 3D Isometric Game: `Claude vs Antigravity vs GPT vs Groq`
+Pick an AI agent and battle on an 8×8 **3D isometric neural grid** — claim territory tiles, collect Context Shards &amp; 3am Espresso orbs, dodge Hallucination Storms, and unleash each agent's unique Ultimate (**Subagent Fork**, **200K Context Bastion**, **Reasoning Chain**, or **800 tok/s Phase Blink**).
 
-<a href="https://vishnu-vashishth.github.io/Vishnu-vashishth/" title="Launch Agent Arena: Claude vs Antigravity vs GPT vs Groq">
-  <img alt="Agent Arena: Claude vs Antigravity vs GPT vs Groq at 03:00 UTC" width="100%" src="https://raw.githubusercontent.com/Vishnu-vashishth/Vishnu-vashishth/main/assets/agent-arena-preview.svg" />
+<a href="https://vishnu-vashishth.github.io/Vishnu-vashishth/" title="Enter Context Core: 3D Isometric Agent Territory War">
+  <img alt="Context Core: 3D Isometric Agent Territory War — Claude vs Antigravity vs GPT vs Groq" width="100%" src="https://raw.githubusercontent.com/Vishnu-vashishth/Vishnu-vashishth/main/assets/agent-arena-preview.svg" />
 </a>
 
 <details>

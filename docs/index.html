@@ -3,36 +3,36 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
-  <title>AGENT ARENA // 03:00 UTC — Vishnu Vashishth</title>
+  <title>CONTEXT CORE // 3D Agent Arena — Vishnu Vashishth</title>
   <style>
     :root {
-      --bg: #050906;
-      --panel: #0a140d;
-      --panel2: #0f1f14;
-      --border: #173823;
+      --bg: #040706;
+      --panel: rgba(9, 18, 13, 0.9);
+      --border: #193b26;
       --green: #4ade80;
       --amber: #f59e0b;
-      --yellow: #facc15;
       --cyan: #38bdf8;
       --violet: #c084fc;
-      --red: #ff4d6d;
-      --text: #cfebd9;
-      --muted: #5e9c78;
+      --text: #e2f5ea;
+      --muted: #6aa382;
     }
     * { box-sizing: border-box; user-select: none; -webkit-user-select: none; }
     body {
       margin: 0;
       min-height: 100vh;
-      background: radial-gradient(circle at 50% 8%, #0d2316 0%, var(--bg) 72%);
+      background:
+        radial-gradient(circle at 20% 15%, rgba(74, 222, 128, 0.08), transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(192, 132, 252, 0.08), transparent 45%),
+        var(--bg);
       color: var(--text);
       font-family: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace;
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 14px;
+      padding: 12px;
       gap: 10px;
     }
-    .wrap { width: min(1060px, 100%); display: flex; flex-direction: column; gap: 10px; }
+    .wrap { width: min(1100px, 100%); display: flex; flex-direction: column; gap: 10px; }
     header {
       display: flex;
       justify-content: space-between;
@@ -42,13 +42,14 @@
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 11px 16px;
+      padding: 10px 16px;
+      backdrop-filter: blur(8px);
     }
-    .brand b { color: var(--green); font-size: 14px; letter-spacing: 0.4px; }
-    .brand span { display: block; color: var(--muted); font-size: 11.5px; margin-top: 2px; }
+    .brand b { color: var(--green); font-size: 14px; letter-spacing: 0.5px; }
+    .brand span { display: block; color: var(--muted); font-size: 11px; margin-top: 2px; }
     .nav { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
     .btn {
-      background: var(--bg);
+      background: #07100b;
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 8px;
@@ -58,72 +59,50 @@
       cursor: pointer;
       text-decoration: none;
     }
-    .btn:hover { border-color: var(--green); color: var(--yellow); }
-    .btn.primary { background: var(--green); border-color: var(--green); color: #050906; font-weight: 700; }
+    .btn:hover { border-color: var(--green); color: #facc15; }
+    .btn.primary { background: var(--green); border-color: var(--green); color: #040706; font-weight: 700; }
 
     .roster {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 8px;
     }
-    @media (max-width: 780px) { .roster { grid-template-columns: repeat(2, 1fr); } }
-    .agent-card {
+    @media (max-width: 820px) { .roster { grid-template-columns: repeat(2, 1fr); } }
+    .fighter {
       background: var(--panel);
       border: 1.5px solid var(--border);
       border-radius: 10px;
-      padding: 9px 11px;
+      padding: 9px 12px;
       cursor: pointer;
-      transition: transform .1s, border-color .15s, box-shadow .15s;
+      transition: transform .12s, box-shadow .15s;
     }
-    .agent-card:hover { transform: translateY(-1px); }
-    .agent-card.selected { box-shadow: 0 0 18px rgba(74, 222, 128, 0.16); }
-    .agent-top { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 700; }
-    .agent-skill { font-size: 10.5px; color: var(--muted); margin-top: 3px; }
-    .agent-score { font-size: 15px; font-weight: 700; margin-top: 4px; }
+    .fighter:hover { transform: translateY(-2px); }
+    .fighter.sel { box-shadow: 0 0 22px rgba(74, 222, 128, 0.18); }
+    .f-head { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; }
+    .f-kit { font-size: 10.5px; color: var(--muted); margin-top: 3px; }
+    .f-bar { height: 5px; background: #0c1a12; border-radius: 99px; margin-top: 7px; overflow: hidden; }
+    .f-fill { height: 100%; width: 25%; transition: width .2s; }
+    .f-stat { display: flex; justify-content: space-between; font-size: 11px; margin-top: 5px; }
 
-    .arena-wrap {
-      display: grid;
-      grid-template-columns: 1fr 290px;
-      gap: 10px;
-    }
-    @media (max-width: 880px) { .arena-wrap { grid-template-columns: 1fr; } }
-
-    .canvas-box {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
+    .stage {
       position: relative;
+      background: #050a07;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
     }
-    canvas { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #060a07; cursor: crosshair; }
+    canvas { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; cursor: crosshair; }
 
-    .side {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
+    .territory-strip {
       display: flex;
-      flex-direction: column;
-      gap: 10px;
+      height: 8px;
+      width: 100%;
+      background: #09130d;
     }
-    .side h3 { margin: 0; font-size: 11.5px; color: var(--green); text-transform: uppercase; letter-spacing: 1px; }
-    .hud-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-    .stat { background: #060b07; border: 1px solid var(--border); border-radius: 8px; padding: 7px 9px; }
-    .stat .k { font-size: 10px; color: var(--muted); }
-    .stat .v { font-size: 15px; font-weight: 700; color: var(--yellow); margin-top: 2px; }
-    .logs {
-      flex: 1;
-      min-height: 160px;
-      max-height: 230px;
-      overflow-y: auto;
-      background: #040705;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px;
-      font-size: 10.5px;
-      line-height: 1.45;
-    }
-    .controls-bar {
+    .t-seg { height: 100%; transition: width .2s; }
+
+    .bottom-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -131,11 +110,12 @@
       gap: 8px;
       font-size: 11.5px;
       color: var(--muted);
+      padding: 0 4px;
     }
-    .touch { display: none; gap: 8px; flex-wrap: wrap; justify-content: center; }
+    .touch { display: none; gap: 8px; justify-content: center; flex-wrap: wrap; }
     .tbtn {
       padding: 10px 14px;
-      background: var(--panel2);
+      background: #0c1d13;
       border: 1.5px solid var(--green);
       color: var(--green);
       border-radius: 8px;
@@ -150,12 +130,12 @@
   <div class="wrap">
     <header>
       <div class="brand">
-        <b>03:00 UTC // AGENT ARENA: CLAUDE vs ANTIGRAVITY vs GPT vs GROQ</b>
-        <span>Pick an AI agent, race across the distributed cluster, resolve 3am incidents &amp; outscore rival agents</span>
+        <b>CONTEXT CORE // 3D ISOMETRIC AGENT WAR</b>
+        <span>Claim the 3D neural grid · Outplay Claude, Antigravity, GPT &amp; Groq · Dodge Hallucination Storms</span>
       </div>
       <div class="nav">
-        <button class="btn primary" id="btnStart">▶ START 60s SHIFT</button>
-        <button class="btn" id="btnSkill">⚡ ABILITY [Q]</button>
+        <button class="btn primary" id="btnStart">▶ DEPLOY INTO ARENA</button>
+        <button class="btn" id="btnUlt">⚡ ULTIMATE [E]</button>
         <button class="btn" id="btnMute">SFX: ON [M]</button>
         <a class="btn" href="./skyline/">3D SKYLINE</a>
         <a class="btn" href="https://github.com/Vishnu-vashishth">GITHUB</a>
@@ -164,21 +144,9 @@
 
     <div class="roster" id="roster"></div>
 
-    <div class="arena-wrap">
-      <div class="canvas-box">
-        <canvas id="arena" width="800" height="450"></canvas>
-      </div>
-      <div class="side">
-        <h3>Cluster Telemetry</h3>
-        <div class="hud-grid">
-          <div class="stat"><div class="k">Shift Clock</div><div class="v" id="hTime">60.0s</div></div>
-          <div class="stat"><div class="k">Ledger SLA</div><div class="v" id="hSla" style="color:var(--green)">100%</div></div>
-          <div class="stat"><div class="k">Your Skill CD</div><div class="v" id="hCd">READY</div></div>
-          <div class="stat"><div class="k">Hi-Score</div><div class="v" id="hBest">0</div></div>
-        </div>
-        <h3>Live Agent Event Feed</h3>
-        <div class="logs" id="logs"></div>
-      </div>
+    <div class="stage">
+      <div class="territory-strip" id="tStrip"></div>
+      <canvas id="game" width="1024" height="576"></canvas>
     </div>
 
     <div class="touch" aria-label="Touch controls">
@@ -186,57 +154,50 @@
       <button class="tbtn" id="tU">▲</button>
       <button class="tbtn" id="tD">▼</button>
       <button class="tbtn" id="tR">▶</button>
-      <button class="tbtn" id="tAct" style="border-color:var(--yellow);color:var(--yellow)">RESOLVE</button>
-      <button class="tbtn" id="tSkill" style="border-color:var(--cyan);color:var(--cyan)">SKILL</button>
+      <button class="tbtn" id="tFire" style="border-color:#facc15;color:#facc15">FIRE</button>
+      <button class="tbtn" id="tUlt" style="border-color:#c084fc;color:#c084fc">ULT</button>
     </div>
 
-    <div class="controls-bar">
-      <span>MOVE: WASD / Arrows (or Click anywhere in Arena) · RESOLVE TASK: SPACE · AGENT SKILL: Q · MUTE: M</span>
-      <span>Built by Vishnu Vashishth · Pure Canvas + Web Audio</span>
+    <div class="bottom-bar">
+      <span>MOVE: WASD / Arrows · AIM &amp; FIRE: Mouse Click / Space · ULTIMATE: E / Shift · MUTE: M</span>
+      <span id="hiText">BEST DOMINANCE: 0 PTS</span>
     </div>
   </div>
 
   <script>
     (() => {
-      const canvas = document.getElementById('arena');
+      const canvas = document.getElementById('game');
       const ctx = canvas.getContext('2d');
-      const logsEl = document.getElementById('logs');
       const rosterEl = document.getElementById('roster');
-      const W = 800, H = 450;
+      const stripEl = document.getElementById('tStrip');
+      const hiEl = document.getElementById('hiText');
+      const W = 1024, H = 576;
+
+      // 8x8 3D Isometric Grid
+      const GRID = 8;
+      const TW = 76, TH = 38; // 2:1 isometric tile size
+      const ORIGIN_X = W / 2;
+      const ORIGIN_Y = 128;
+
+      const PILLARS = new Set(['2,2', '5,2', '2,5', '5,5']);
 
       const AGENTS = [
-        { id: 'antigravity', name: 'ANTIGRAVITY', org: 'DeepMind', color: '#4ade80', speed: 4.3, skill: 'Parallel Swarm (resolves 2 tasks)', cdMax: 360 },
-        { id: 'claude', name: 'CLAUDE', org: 'Anthropic', color: '#f59e0b', speed: 3.9, skill: 'Constitutional Guard (+SLA & purify all)', cdMax: 420 },
-        { id: 'gpt', name: 'GPT', org: 'OpenAI', color: '#2dd4bf', speed: 4.1, skill: 'Speculative Burst (aoe clear radius)', cdMax: 340 },
-        { id: 'groq', name: 'GROQ', org: 'LPU Edge', color: '#c084fc', speed: 5.1, skill: '800 tok/s Dash (instant warp to task)', cdMax: 240 },
-      ];
-
-      const NODES = [
-        { name: 'API GW + λ', x: 135, y: 120 },
-        { name: 'SQS + DLQ', x: 400, y: 95 },
-        { name: 'SETTLEMENT', x: 400, y: 235 },
-        { name: 'ROCKSDB / PG', x: 665, y: 125 },
-        { name: 'LLM ROUTER', x: 145, y: 340 },
-        { name: 'BULLMQ IMG', x: 655, y: 335 },
-      ];
-
-      const TASKS_POOL = [
-        { label: 'DUP_WEBHOOK', pts: 120, col: '#facc15' },
-        { label: 'ROCKS_MANIFEST', pts: 180, col: '#ff4d6d' },
-        { label: 'GROQ_STOP_SEQ', pts: 140, col: '#c084fc' },
-        { label: 'STALE_WRITE', pts: 150, col: '#fb923c' },
-        { label: 'BULLMQ_JOB', pts: 110, col: '#38bdf8' },
-        { label: 'GRPC_SCOPE', pts: 130, col: '#4ade80' },
+        { id: 'antigravity', name: 'ANTIGRAVITY', org: 'DeepMind', col: '#4ade80', dark: '#14532d', speed: 0.072, ultName: 'Subagent Fork (2x Drones)', cdMax: 420 },
+        { id: 'claude', name: 'CLAUDE', org: 'Anthropic', col: '#f59e0b', dark: '#78350f', speed: 0.066, ultName: '200K Context Bastion (Nova)', cdMax: 420 },
+        { id: 'gpt', name: 'GPT', org: 'OpenAI', col: '#38bdf8', dark: '#0c4a6e', speed: 0.068, ultName: 'Reasoning Chain Lightning', cdMax: 380 },
+        { id: 'groq', name: 'GROQ', org: 'LPU Edge', col: '#c084fc', dark: '#4c1d95', speed: 0.086, ultName: '800 tok/s Phase Blink', cdMax: 280 },
       ];
 
       let audioCtx = null, muted = false;
-      function sfx(freq, dur = 0.08, type = 'triangle', vol = 0.05) {
+      function sfx(freq, dur = 0.07, type = 'triangle', slide = null, vol = 0.045) {
         if (muted) return;
         try {
           if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
           if (audioCtx.state === 'suspended') audioCtx.resume();
           const o = audioCtx.createOscillator(), g = audioCtx.createGain();
-          o.type = type; o.frequency.value = freq;
+          o.type = type;
+          o.frequency.setValueAtTime(freq, audioCtx.currentTime);
+          if (slide) o.frequency.exponentialRampToValueAtTime(slide, audioCtx.currentTime + dur);
           g.gain.setValueAtTime(vol, audioCtx.currentTime);
           g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
           o.connect(g); g.connect(audioCtx.destination);
@@ -244,167 +205,236 @@
         } catch {}
       }
 
+      // Isometric math: grid (gx, gy) -> screen (sx, sy)
+      function iso(gx, gy, gz = 0) {
+        return {
+          x: ORIGIN_X + (gx - gy) * (TW / 2),
+          y: ORIGIN_Y + (gx + gy) * (TH / 2) - gz,
+        };
+      }
+      function screenToIso(sx, sy) {
+        const dx = (sx - ORIGIN_X) / (TW / 2);
+        const dy = (sy - ORIGIN_Y) / (TH / 2);
+        return { gx: (dx + dy) / 2, gy: (dy - dx) / 2 };
+      }
+
       let selectedId = 'antigravity';
-      let hiScore = Number(localStorage.getItem('vishnu_agent_hi') || 0);
-      let running = false, timeLeft = 60, sla = 100, tick = 0;
-      let players = [], tasks = [], pulses = [], drones = [];
-      let clickTarget = null;
+      let hiScore = Number(localStorage.getItem('vishnu_ctx_hi') || 0);
+      hiEl.textContent = `BEST DOMINANCE: ${hiScore} PTS`;
+
+      let running = false, tick = 0, timeLeft = 75, shake = 0;
+      let tiles = [];
+      let players = [];
+      let projectiles = [];
+      let drones = [];
+      let orbs = [];
+      let storms = [];
+      let rings = [];
+      let popups = [];
+      let particles = [];
+      let mouseIso = { gx: 4, gy: 4 };
       const keys = {};
 
-      function log(msg, col = '#cfebd9') {
-        const d = document.createElement('div');
-        d.style.color = col;
-        d.textContent = msg;
-        logsEl.prepend(d);
-        while (logsEl.children.length > 35) logsEl.lastChild.remove();
-      }
-
-      function renderRoster() {
-        rosterEl.innerHTML = '';
-        for (const a of AGENTS) {
-          const p = players.find((x) => x.id === a.id);
-          const sel = a.id === selectedId;
-          const card = document.createElement('div');
-          card.className = 'agent-card' + (sel ? ' selected' : '');
-          card.style.borderColor = sel ? a.color : '#173823';
-          card.innerHTML = `
-            <div class="agent-top" style="color:${a.color}">
-              <span>${a.name} ${sel ? '[YOU]' : '[BOT]'}</span>
-              <span>${a.org}</span>
-            </div>
-            <div class="agent-skill">${a.skill}</div>
-            <div class="agent-score" style="color:${a.color}">${p ? p.score : 0} pts</div>
-          `;
-          card.onclick = () => {
-            if (!running) { selectedId = a.id; initMatch(false); }
-          };
-          rosterEl.appendChild(card);
-        }
-      }
-
-      function initMatch(startNow = true) {
+      function initArena(startNow = true) {
         running = startNow;
-        timeLeft = 60;
-        sla = 100;
-        tasks = [];
-        pulses = [];
+        timeLeft = 75;
+        shake = 0;
+        projectiles = [];
         drones = [];
-        clickTarget = null;
-        const spawns = [[180, 180], [620, 180], [200, 310], [600, 310]];
+        orbs = [];
+        storms = [];
+        rings = [];
+        popups = [];
+        particles = [];
+
+        tiles = Array.from({ length: GRID }, (_, y) =>
+          Array.from({ length: GRID }, (_, x) => ({
+            x, y,
+            owner: null,
+            pillar: PILLARS.has(`${x},${y}`),
+            pulse: 0,
+          }))
+        );
+
+        const corners = [[0.8, 0.8], [6.8, 0.8], [0.8, 6.8], [6.8, 6.8]];
         players = AGENTS.map((a, i) => ({
           ...a,
           isHuman: a.id === selectedId,
-          x: spawns[i][0],
-          y: spawns[i][1],
+          gx: corners[i][0],
+          gy: corners[i][1],
+          hp: 100,
           score: 0,
           cd: 0,
-          flash: 0,
+          fireCd: 0,
+          shield: 0,
+          aimX: 3.5,
+          aimY: 3.5,
+          respawn: 0,
         }));
-        for (let i = 0; i < 4; i++) spawnTask();
-        renderRoster();
-        if (startNow) {
-          sfx(523, 0.08); setTimeout(() => sfx(784, 0.12), 70);
-          log(`>>> Shift started! Playing as ${selectedId.toUpperCase()} vs 3 AI bots.`, '#4ade80');
+
+        // Initial territory corners
+        for (const p of players) claimTile(Math.floor(p.gx), Math.floor(p.gy), p);
+        for (let i = 0; i < 4; i++) spawnOrb();
+        renderHud();
+        if (startNow) sfx(440, 0.12, 'square', 880);
+      }
+
+      function claimTile(tx, ty, agent) {
+        if (tx < 0 || ty < 0 || tx >= GRID || ty >= GRID) return;
+        const tile = tiles[ty][tx];
+        if (tile.pillar || tile.owner === agent.id) return;
+        tile.owner = agent.id;
+        tile.pulse = 18;
+        agent.score += 15;
+      }
+
+      function spawnOrb() {
+        if (orbs.length >= 6) return;
+        const x = 0.5 + Math.floor(Math.random() * GRID);
+        const y = 0.5 + Math.floor(Math.random() * GRID);
+        if (PILLARS.has(`${Math.floor(x)},${Math.floor(y)}`)) return;
+        orbs.push({ gx: x, gy: y, kind: Math.random() < 0.72 ? 'shard' : 'espresso' });
+      }
+
+      function spawnStorm() {
+        const cx = 1 + Math.floor(Math.random() * (GRID - 2));
+        const cy = 1 + Math.floor(Math.random() * (GRID - 2));
+        storms.push({ gx: cx + 0.5, gy: cy + 0.5, r: 1.45, warn: 75 });
+      }
+
+      function addPopup(gx, gy, text, col) {
+        popups.push({ gx, gy, gz: 36, text, col, life: 38 });
+      }
+
+      function addBurst(gx, gy, col, n = 10) {
+        for (let i = 0; i < n; i++) {
+          particles.push({
+            gx, gy, gz: 14,
+            vx: (Math.random() - 0.5) * 0.12,
+            vy: (Math.random() - 0.5) * 0.12,
+            vz: 1.5 + Math.random() * 2.5,
+            col,
+            life: 24,
+          });
         }
       }
 
-      function spawnTask() {
-        if (tasks.length >= 7) return;
-        const node = NODES[Math.floor(Math.random() * NODES.length)];
-        const tpl = TASKS_POOL[Math.floor(Math.random() * TASKS_POOL.length)];
-        tasks.push({
-          ...tpl,
-          x: node.x + (Math.random() - 0.5) * 90,
-          y: node.y + (Math.random() - 0.5) * 60,
-          ttl: 520,
-          node: node.name,
-        });
-      }
-
-      function resolveNearby(agent, radius = 44) {
-        let hit = false;
-        for (let i = tasks.length - 1; i >= 0; i--) {
-          const t = tasks[i];
-          if (Math.hypot(agent.x - t.x, agent.y - t.y) <= radius) {
-            agent.score += t.pts;
-            agent.flash = 14;
-            pulses.push({ x: t.x, y: t.y, r: 8, col: agent.color, life: 20 });
-            if (agent.isHuman) sfx(880, 0.07);
-            log(`${agent.name} resolved ${t.label} @ ${t.node} (+${t.pts})`, agent.color);
-            tasks.splice(i, 1);
-            hit = true;
-            break;
-          }
-        }
-        return hit;
-      }
-
-      function useSkill(agent) {
-        if (agent.cd > 0 || !running) return;
-        agent.cd = agent.cdMax;
-        agent.flash = 20;
-        if (agent.isHuman) sfx(659, 0.14, 'square');
+      function fireWeapon(agent, tx, ty) {
+        if (agent.fireCd > 0 || agent.respawn > 0 || !running) return;
+        const dx = tx - agent.gx, dy = ty - agent.gy;
+        const len = Math.hypot(dx, dy) || 1;
+        const vx = dx / len, vy = dy / len;
+        agent.aimX = tx; agent.aimY = ty;
 
         if (agent.id === 'antigravity') {
-          // Spawn 2 helper subagent drones
-          const targets = tasks.slice(0, 2);
-          targets.forEach((t) => drones.push({ owner: agent, x: agent.x, y: agent.y, tx: t.x, ty: t.y, life: 45, col: agent.color }));
-          pulses.push({ x: agent.x, y: agent.y, r: 14, col: agent.color, life: 28 });
-          log('ANTIGRAVITY invoked 2 parallel subagents!', agent.color);
+          agent.fireCd = 16;
+          projectiles.push({ owner: agent, gx: agent.gx, gy: agent.gy, vx: vx * 0.24, vy: vy * 0.24, dmg: 22, r: 0.35, life: 28, col: agent.col });
+          if (agent.isHuman) sfx(620, 0.06, 'triangle', 920);
         } else if (agent.id === 'claude') {
-          sla = Math.min(100, sla + 12);
-          let cleared = 0;
-          for (let i = tasks.length - 1; i >= 0 && cleared < 2; i--) {
-            agent.score += tasks[i].pts;
-            pulses.push({ x: tasks[i].x, y: tasks[i].y, r: 10, col: agent.color, life: 24 });
-            tasks.splice(i, 1);
-            cleared += 1;
-          }
-          log('CLAUDE activated Constitutional Guard (+12% SLA & purified tasks)!', agent.color);
+          agent.fireCd = 24;
+          rings.push({ owner: agent, gx: agent.gx, gy: agent.gy, r: 0.2, maxR: 2.1, col: agent.col, dmg: 28, hitSet: new Set() });
+          for (let ox = -1; ox <= 1; ox++) for (let oy = -1; oy <= 1; oy++) claimTile(Math.floor(agent.gx) + ox, Math.floor(agent.gy) + oy, agent);
+          if (agent.isHuman) sfx(380, 0.11, 'sine', 640);
         } else if (agent.id === 'gpt') {
-          pulses.push({ x: agent.x, y: agent.y, r: 22, col: agent.color, life: 26 });
-          let n = 0;
-          for (let i = tasks.length - 1; i >= 0; i--) {
-            if (Math.hypot(agent.x - tasks[i].x, agent.y - tasks[i].y) <= 170) {
-              agent.score += tasks[i].pts;
-              tasks.splice(i, 1);
-              n += 1;
-            }
-          }
-          log(`GPT fired Speculative Burst (${n} tasks resolved)!`, agent.color);
+          agent.fireCd = 20;
+          [-0.22, 0, 0.22].forEach((ang) => {
+            const c = Math.cos(ang), s = Math.sin(ang);
+            const rvx = vx * c - vy * s, rvy = vx * s + vy * c;
+            projectiles.push({ owner: agent, gx: agent.gx, gy: agent.gy, vx: rvx * 0.21, vy: rvy * 0.21, dmg: 15, r: 0.28, life: 24, col: agent.col });
+          });
+          if (agent.isHuman) sfx(520, 0.06, 'square', 740);
         } else if (agent.id === 'groq') {
-          if (tasks.length > 0) {
-            const target = tasks.reduce((a, b) => (b.pts > a.pts ? b : a));
-            agent.x = target.x; agent.y = target.y;
-            resolveNearby(agent, 60);
-            log('GROQ warped at 800 tok/s!', agent.color);
+          agent.fireCd = 9;
+          projectiles.push({ owner: agent, gx: agent.gx, gy: agent.gy, vx: vx * 0.31, vy: vy * 0.31, dmg: 13, r: 0.26, life: 20, col: agent.col });
+          if (agent.isHuman) sfx(880, 0.04, 'triangle', 1200);
+        }
+      }
+
+      function castUltimate(agent) {
+        if (agent.cd > 0 || agent.respawn > 0 || !running) return;
+        agent.cd = agent.cdMax;
+        shake = Math.max(shake, 8);
+        if (agent.isHuman) sfx(280, 0.18, 'sawtooth', 920, 0.07);
+
+        if (agent.id === 'antigravity') {
+          drones.push({ owner: agent, gx: agent.gx - 0.5, gy: agent.gy, life: 360, fireCd: 0 });
+          drones.push({ owner: agent, gx: agent.gx + 0.5, gy: agent.gy, life: 360, fireCd: 0 });
+          addPopup(agent.gx, agent.gy, '2x SUBAGENT FORK!', agent.col);
+        } else if (agent.id === 'claude') {
+          agent.shield = 200;
+          agent.hp = Math.min(100, agent.hp + 30);
+          rings.push({ owner: agent, gx: agent.gx, gy: agent.gy, r: 0.3, maxR: 3.4, col: agent.col, dmg: 40, hitSet: new Set() });
+          for (let ox = -2; ox <= 2; ox++) for (let oy = -2; oy <= 2; oy++) claimTile(Math.floor(agent.gx) + ox, Math.floor(agent.gy) + oy, agent);
+          addPopup(agent.gx, agent.gy, '200K BASTION!', agent.col);
+        } else if (agent.id === 'gpt') {
+          const rivals = players.filter((p) => p.id !== agent.id && p.respawn === 0);
+          rivals.forEach((rv) => {
+            damageAgent(rv, 34, agent);
+            rings.push({ owner: agent, gx: rv.gx, gy: rv.gy, r: 0.2, maxR: 1.4, col: agent.col, dmg: 0, hitSet: new Set() });
+          });
+          addPopup(agent.gx, agent.gy, 'REASONING CHAIN!', agent.col);
+        } else if (agent.id === 'groq') {
+          const dx = agent.aimX - agent.gx, dy = agent.aimY - agent.gy;
+          const len = Math.hypot(dx, dy) || 1;
+          const nx = Math.max(0.4, Math.min(GRID - 0.4, agent.gx + (dx / len) * 2.8));
+          const ny = Math.max(0.4, Math.min(GRID - 0.4, agent.gy + (dy / len) * 2.8));
+          if (!PILLARS.has(`${Math.floor(nx)},${Math.floor(ny)}`)) {
+            agent.gx = nx; agent.gy = ny;
+          }
+          rings.push({ owner: agent, gx: agent.gx, gy: agent.gy, r: 0.2, maxR: 2.3, col: agent.col, dmg: 35, hitSet: new Set() });
+          addPopup(agent.gx, agent.gy, '800 TOK/S BLINK!', agent.col);
+        }
+      }
+
+      function damageAgent(victim, dmg, attacker) {
+        if (victim.respawn > 0 || victim.shield > 0) return;
+        victim.hp -= dmg;
+        addBurst(victim.gx, victim.gy, attacker.col, 10);
+        if (victim.hp <= 0) {
+          victim.hp = 0;
+          victim.respawn = 120;
+          attacker.score += 250;
+          shake = Math.max(shake, 10);
+          addPopup(victim.gx, victim.gy, `${attacker.name} KO! +250`, attacker.col);
+          // Flip 4 victim tiles to attacker
+          let flipped = 0;
+          for (let y = 0; y < GRID && flipped < 4; y++) {
+            for (let x = 0; x < GRID && flipped < 4; x++) {
+              if (tiles[y][x].owner === victim.id) {
+                tiles[y][x].owner = attacker.id;
+                tiles[y][x].pulse = 20;
+                flipped += 1;
+              }
+            }
           }
         }
       }
 
-      // Input handlers
+      // Input
       window.addEventListener('keydown', (e) => {
         if (['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space',' '].includes(e.key)) e.preventDefault();
         keys[e.code] = true;
-        if (e.code === 'Space') {
-          const me = players.find((p) => p.isHuman);
-          if (me && running) resolveNearby(me, 48);
-        }
-        if (e.code === 'KeyQ') {
-          const me = players.find((p) => p.isHuman);
-          if (me) useSkill(me);
-        }
+        const me = players.find((p) => p.isHuman);
+        if (e.code === 'Space' && me) fireWeapon(me, mouseIso.gx, mouseIso.gy);
+        if ((e.code === 'KeyE' || e.code === 'ShiftLeft') && me) castUltimate(me);
         if (e.code === 'KeyM') toggleMute();
       });
       window.addEventListener('keyup', (e) => { keys[e.code] = false; });
 
-      canvas.addEventListener('click', (e) => {
-        if (!running) return;
+      canvas.addEventListener('mousemove', (e) => {
         const r = canvas.getBoundingClientRect();
-        clickTarget = {
-          x: ((e.clientX - r.left) / r.width) * W,
-          y: ((e.clientY - r.top) / r.height) * H,
-        };
+        const sx = ((e.clientX - r.left) / r.width) * W;
+        const sy = ((e.clientY - r.top) / r.height) * H;
+        mouseIso = screenToIso(sx, sy);
+      });
+      canvas.addEventListener('mousedown', (e) => {
+        const r = canvas.getBoundingClientRect();
+        const sx = ((e.clientX - r.left) / r.width) * W;
+        const sy = ((e.clientY - r.top) / r.height) * H;
+        mouseIso = screenToIso(sx, sy);
+        if (!running) { initArena(true); return; }
+        const me = players.find((p) => p.isHuman);
+        if (me) fireWeapon(me, mouseIso.gx, mouseIso.gy);
       });
 
       function bindTouch(id, code) {
@@ -413,209 +443,425 @@
         const off = (e) => { e.preventDefault(); keys[code] = false; };
         el.addEventListener('touchstart', on, { passive: false });
         el.addEventListener('touchend', off, { passive: false });
-        el.addEventListener('mousedown', on);
-        el.addEventListener('mouseup', off);
       }
       bindTouch('tL', 'ArrowLeft'); bindTouch('tR', 'ArrowRight');
       bindTouch('tU', 'ArrowUp'); bindTouch('tD', 'ArrowDown');
-      document.getElementById('tAct').onclick = () => { const me = players.find((p) => p.isHuman); if (me) resolveNearby(me, 52); };
-      document.getElementById('tSkill').onclick = () => { const me = players.find((p) => p.isHuman); if (me) useSkill(me); };
-      document.getElementById('btnSkill').onclick = () => { const me = players.find((p) => p.isHuman); if (me) useSkill(me); };
-      document.getElementById('btnStart').onclick = () => initMatch(true);
+      document.getElementById('tFire').onclick = () => {
+        const me = players.find((p) => p.isHuman);
+        if (!me) return;
+        const nearest = players.filter((p) => p.id !== me.id && p.respawn === 0).sort((a, b) => Math.hypot(a.gx - me.gx, a.gy - me.gy) - Math.hypot(b.gx - me.gx, b.gy - me.gy))[0];
+        fireWeapon(me, nearest ? nearest.gx : 4, nearest ? nearest.gy : 4);
+      };
+      document.getElementById('tUlt').onclick = () => { const me = players.find((p) => p.isHuman); if (me) castUltimate(me); };
+      document.getElementById('btnUlt').onclick = () => { const me = players.find((p) => p.isHuman); if (me) castUltimate(me); };
+      document.getElementById('btnStart').onclick = () => initArena(true);
       function toggleMute() { muted = !muted; document.getElementById('btnMute').textContent = `SFX: ${muted ? 'OFF' : 'ON'} [M]`; }
       document.getElementById('btnMute').onclick = toggleMute;
 
+      function tileCounts() {
+        const counts = { antigravity: 0, claude: 0, gpt: 0, groq: 0 };
+        for (const row of tiles) for (const t of row) if (t.owner) counts[t.owner] += 1;
+        return counts;
+      }
+
+      function renderHud() {
+        const counts = tileCounts();
+        const total = GRID * GRID - PILLARS.size;
+        rosterEl.innerHTML = '';
+        stripEl.innerHTML = '';
+
+        for (const a of AGENTS) {
+          const p = players.find((x) => x.id === a.id);
+          const pct = Math.round(((counts[a.id] || 0) / total) * 100);
+          const sel = a.id === selectedId;
+          const card = document.createElement('div');
+          card.className = 'fighter' + (sel ? ' sel' : '');
+          card.style.borderColor = sel ? a.col : '#193b26';
+          card.innerHTML = `
+            <div class="f-head" style="color:${a.col}">
+              <span>${a.name} ${sel ? '[YOU]' : '[AI]'}</span>
+              <span>${pct}% GRID</span>
+            </div>
+            <div class="f-kit">${a.ultName}</div>
+            <div class="f-bar"><div class="f-fill" style="width:${Math.max(4, pct)}%;background:${a.col}"></div></div>
+            <div class="f-stat">
+              <span>HP ${p ? Math.max(0, Math.round(p.hp)) : 100}</span>
+              <span style="color:${a.col};font-weight:700">${p ? p.score : 0} pts</span>
+            </div>
+          `;
+          card.onclick = () => { if (!running) { selectedId = a.id; initArena(false); } };
+          rosterEl.appendChild(card);
+
+          const seg = document.createElement('div');
+          seg.className = 't-seg';
+          seg.style.width = `${pct}%`;
+          seg.style.background = a.col;
+          stripEl.appendChild(seg);
+        }
+      }
+
       function update() {
         tick += 1;
-        if (!running) return;
+        if (shake > 0) shake *= 0.85;
+        if (shake < 0.3) shake = 0;
 
+        for (const row of tiles) for (const t of row) if (t.pulse > 0) t.pulse -= 1;
+
+        if (!running) return;
         timeLeft = Math.max(0, timeLeft - 1 / 60);
-        if (tick % 48 === 0) spawnTask();
+        if (tick % 90 === 0) spawnOrb();
+        if (tick % 210 === 0) spawnStorm();
 
         for (const p of players) {
           if (p.cd > 0) p.cd -= 1;
-          if (p.flash > 0) p.flash -= 1;
+          if (p.fireCd > 0) p.fireCd -= 1;
+          if (p.shield > 0) p.shield -= 1;
+          if (p.respawn > 0) {
+            p.respawn -= 1;
+            if (p.respawn === 0) { p.hp = 100; p.shield = 60; }
+            continue;
+          }
 
+          let vx = 0, vy = 0;
           if (p.isHuman) {
-            let dx = 0, dy = 0;
-            if (keys.ArrowLeft || keys.KeyA) dx -= 1;
-            if (keys.ArrowRight || keys.KeyD) dx += 1;
-            if (keys.ArrowUp || keys.KeyW) dy -= 1;
-            if (keys.ArrowDown || keys.KeyS) dy += 1;
-            if (dx || dy) {
-              clickTarget = null;
-              const len = Math.hypot(dx, dy);
-              p.x += (dx / len) * p.speed;
-              p.y += (dy / len) * p.speed;
-            } else if (clickTarget) {
-              const tx = clickTarget.x - p.x, ty = clickTarget.y - p.y;
-              const d = Math.hypot(tx, ty);
-              if (d < 6) clickTarget = null;
-              else { p.x += (tx / d) * p.speed; p.y += (ty / d) * p.speed; }
+            // Isometric screen-aligned movement
+            let sx = 0, sy = 0;
+            if (keys.ArrowLeft || keys.KeyA) sx -= 1;
+            if (keys.ArrowRight || keys.KeyD) sx += 1;
+            if (keys.ArrowUp || keys.KeyW) sy -= 1;
+            if (keys.ArrowDown || keys.KeyS) sy += 1;
+            if (sx || sy) {
+              vx = sx + sy;
+              vy = sy - sx;
             }
-            resolveNearby(p, 32);
           } else {
-            // Autonomous AI Rival Agents
-            if (tasks.length > 0) {
-              let best = tasks[0], bestD = Infinity;
-              for (const t of tasks) {
-                const d = Math.hypot(p.x - t.x, p.y - t.y) - t.pts * 0.2;
-                if (d < bestD) { bestD = d; best = t; }
-              }
-              const tx = best.x - p.x, ty = best.y - p.y;
-              const d = Math.hypot(tx, ty);
-              if (d > 4) { p.x += (tx / d) * (p.speed * 0.72); p.y += (ty / d) * (p.speed * 0.72); }
-              if (d < 28) resolveNearby(p, 32);
-              if (p.cd === 0 && tasks.length >= 4 && Math.random() < 0.012) useSkill(p);
+            // Smart AI Bot: hunt orbs or unclaimed tiles & shoot nearby rivals
+            let target = orbs[0];
+            if (!target) target = { gx: 1 + Math.floor(Math.random() * 6) + 0.5, gy: 1 + Math.floor(Math.random() * 6) + 0.5 };
+            const nearRival = players.filter((o) => o.id !== p.id && o.respawn === 0).sort((a, b) => Math.hypot(a.gx - p.gx, a.gy - p.gy) - Math.hypot(b.gx - p.gx, b.gy - p.gy))[0];
+            if (nearRival && Math.hypot(nearRival.gx - p.gx, nearRival.gy - p.gy) < 3.4) {
+              fireWeapon(p, nearRival.gx, nearRival.gy);
+              if (p.cd === 0 && Math.random() < 0.025) castUltimate(p);
+            }
+            const dirX = Math.sin(tick * 0.02 + p.name.length) * 0.5 + (target.gx - p.gx);
+            const dirY = Math.cos(tick * 0.02 + p.name.length) * 0.5 + (target.gy - p.gy);
+            vx = dirX; vy = dirY;
+          }
+
+          if (vx || vy) {
+            const len = Math.hypot(vx, vy) || 1;
+            const nx = Math.max(0.35, Math.min(GRID - 0.35, p.gx + (vx / len) * p.speed));
+            const ny = Math.max(0.35, Math.min(GRID - 0.35, p.gy + (vy / len) * p.speed));
+            if (!PILLARS.has(`${Math.floor(nx)},${Math.floor(ny)}`)) {
+              p.gx = nx; p.gy = ny;
             }
           }
-          p.x = Math.max(24, Math.min(W - 24, p.x));
-          p.y = Math.max(24, Math.min(H - 24, p.y));
+          claimTile(Math.floor(p.gx), Math.floor(p.gy), p);
+
+          // Orb pickup
+          for (let i = orbs.length - 1; i >= 0; i--) {
+            if (Math.hypot(p.gx - orbs[i].gx, p.gy - orbs[i].gy) < 0.65) {
+              if (orbs[i].kind === 'shard') {
+                p.score += 120;
+                p.cd = Math.max(0, p.cd - 110);
+                addPopup(p.gx, p.gy, '+120 SHARD', '#facc15');
+              } else {
+                p.hp = Math.min(100, p.hp + 35);
+                p.score += 80;
+                addPopup(p.gx, p.gy, '+35 HP ESPRESSO', '#4ade80');
+              }
+              if (p.isHuman) sfx(784, 0.08);
+              orbs.splice(i, 1);
+            }
+          }
         }
 
-        // Drones
+        // Drones (Antigravity subagents)
         for (let i = drones.length - 1; i >= 0; i--) {
           const dr = drones[i];
-          dr.x += (dr.tx - dr.x) * 0.2;
-          dr.y += (dr.ty - dr.y) * 0.2;
           dr.life -= 1;
-          resolveNearby({ ...dr.owner, x: dr.x, y: dr.y, isHuman: dr.owner.isHuman }, 28);
+          if (dr.fireCd > 0) dr.fireCd -= 1;
+          const target = players.filter((p) => p.id !== dr.owner.id && p.respawn === 0).sort((a, b) => Math.hypot(a.gx - dr.gx, a.gy - dr.gy) - Math.hypot(b.gx - dr.gx, b.gy - dr.gy))[0];
+          if (target) {
+            const dx = target.gx - dr.gx, dy = target.gy - dr.gy;
+            const d = Math.hypot(dx, dy) || 1;
+            dr.gx += (dx / d) * 0.06;
+            dr.gy += (dy / d) * 0.06;
+            claimTile(Math.floor(dr.gx), Math.floor(dr.gy), dr.owner);
+            if (d < 3 && dr.fireCd === 0) {
+              dr.fireCd = 28;
+              projectiles.push({ owner: dr.owner, gx: dr.gx, gy: dr.gy, vx: (dx / d) * 0.22, vy: (dy / d) * 0.22, dmg: 12, r: 0.25, life: 22, col: dr.owner.col });
+            }
+          }
           if (dr.life <= 0) drones.splice(i, 1);
         }
 
-        // Task expiration drains SLA
-        for (let i = tasks.length - 1; i >= 0; i--) {
-          tasks[i].ttl -= 1;
-          if (tasks[i].ttl <= 0) {
-            sla = Math.max(0, sla - 8);
-            log(`! MISSED: ${tasks[i].label} timed out (-8% SLA)`, '#ff4d6d');
-            tasks.splice(i, 1);
+        // Projectiles
+        for (let i = projectiles.length - 1; i >= 0; i--) {
+          const pr = projectiles[i];
+          pr.gx += pr.vx; pr.gy += pr.vy; pr.life -= 1;
+          claimTile(Math.floor(pr.gx), Math.floor(pr.gy), pr.owner);
+          if (pr.gx < 0 || pr.gy < 0 || pr.gx >= GRID || pr.gy >= GRID || PILLARS.has(`${Math.floor(pr.gx)},${Math.floor(pr.gy)}`) || pr.life <= 0) {
+            projectiles.splice(i, 1);
+            continue;
+          }
+          for (const pl of players) {
+            if (pl.id !== pr.owner.id && pl.respawn === 0 && Math.hypot(pl.gx - pr.gx, pl.gy - pr.gy) < pr.r + 0.35) {
+              damageAgent(pl, pr.dmg, pr.owner);
+              projectiles.splice(i, 1);
+              break;
+            }
           }
         }
 
-        for (let i = pulses.length - 1; i >= 0; i--) {
-          pulses[i].r += 2.6;
-          pulses[i].life -= 1;
-          if (pulses[i].life <= 0) pulses.splice(i, 1);
+        // Rings (Shockwaves)
+        for (let i = rings.length - 1; i >= 0; i--) {
+          const rg = rings[i];
+          rg.r += 0.14;
+          for (const pl of players) {
+            if (pl.id !== rg.owner.id && !rg.hitSet.has(pl.id) && Math.hypot(pl.gx - rg.gx, pl.gy - rg.gy) <= rg.r) {
+              rg.hitSet.add(pl.id);
+              if (rg.dmg > 0) damageAgent(pl, rg.dmg, rg.owner);
+            }
+          }
+          if (rg.r >= rg.maxR) rings.splice(i, 1);
         }
+
+        // Hallucination Storms
+        for (let i = storms.length - 1; i >= 0; i--) {
+          const st = storms[i];
+          st.warn -= 1;
+          if (st.warn <= 0) {
+            shake = Math.max(shake, 6);
+            addBurst(st.gx, st.gy, '#ff4d6d', 16);
+            for (const pl of players) {
+              if (Math.hypot(pl.gx - st.gx, pl.gy - st.gy) <= st.r) {
+                damageAgent(pl, 28, { id: 'storm', name: 'STORM', col: '#ff4d6d', score: 0 });
+              }
+            }
+            storms.splice(i, 1);
+          }
+        }
+
+        for (let i = popups.length - 1; i >= 0; i--) {
+          popups[i].gz += 0.7; popups[i].life -= 1;
+          if (popups[i].life <= 0) popups.splice(i, 1);
+        }
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const pt = particles[i];
+          pt.gx += pt.vx; pt.gy += pt.vy; pt.gz += pt.vz; pt.vz -= 0.22; pt.life -= 1;
+          if (pt.life <= 0) particles.splice(i, 1);
+        }
+
+        if (tick % 10 === 0) renderHud();
 
         const me = players.find((p) => p.isHuman);
         if (me && me.score > hiScore) {
           hiScore = me.score;
-          localStorage.setItem('vishnu_agent_hi', hiScore);
+          localStorage.setItem('vishnu_ctx_hi', hiScore);
+          hiEl.textContent = `BEST DOMINANCE: ${hiScore} PTS`;
         }
 
-        if (tick % 10 === 0) renderRoster();
-        document.getElementById('hTime').textContent = `${timeLeft.toFixed(1)}s`;
-        document.getElementById('hSla').textContent = `${sla}%`;
-        document.getElementById('hSla').style.color = sla > 50 ? 'var(--green)' : 'var(--red)';
-        document.getElementById('hCd').textContent = me && me.cd === 0 ? 'READY [Q]' : `${Math.ceil((me ? me.cd : 0) / 60)}s`;
-        document.getElementById('hBest').textContent = hiScore;
-
-        if (timeLeft <= 0 || sla <= 0) {
+        if (timeLeft <= 0) {
           running = false;
-          const ranked = [...players].sort((a, b) => b.score - a.score);
-          log(`=== SHIFT OVER! Winner: ${ranked[0].name} (${ranked[0].score} pts) ===`, '#facc15');
-          sfx(ranked[0].isHuman ? 880 : 220, 0.25);
+          renderHud();
+          sfx(660, 0.24, 'square', 990);
         }
       }
 
+      function drawTile(t) {
+        const p0 = iso(t.x, t.y), p1 = iso(t.x + 1, t.y), p2 = iso(t.x + 1, t.y + 1), p3 = iso(t.x, t.y + 1);
+        const owner = AGENTS.find((a) => a.id === t.owner);
+
+        if (t.pillar) {
+          const h = 34;
+          // Extruded 3D Server Pillar
+          ctx.fillStyle = '#09150e';
+          ctx.beginPath(); ctx.moveTo(p3.x, p3.y); ctx.lineTo(p2.x, p2.y); ctx.lineTo(p2.x, p2.y - h); ctx.lineTo(p3.x, p3.y - h); ctx.closePath(); ctx.fill();
+          ctx.fillStyle = '#050c08';
+          ctx.beginPath(); ctx.moveTo(p2.x, p2.y); ctx.lineTo(p1.x, p1.y); ctx.lineTo(p1.x, p1.y - h); ctx.lineTo(p2.x, p2.y - h); ctx.closePath(); ctx.fill();
+          ctx.fillStyle = '#122b1b';
+          ctx.strokeStyle = '#4ade80';
+          ctx.lineWidth = 1.2;
+          ctx.beginPath(); ctx.moveTo(p0.x, p0.y - h); ctx.lineTo(p1.x, p1.y - h); ctx.lineTo(p2.x, p2.y - h); ctx.lineTo(p3.x, p3.y - h); ctx.closePath(); ctx.fill(); ctx.stroke();
+          return;
+        }
+
+        // Base Tile Side Depth
+        const depth = t.pulse > 0 ? 10 : 6;
+        ctx.fillStyle = owner ? owner.dark : '#09130d';
+        ctx.beginPath(); ctx.moveTo(p3.x, p3.y); ctx.lineTo(p2.x, p2.y); ctx.lineTo(p2.x, p2.y + depth); ctx.lineTo(p3.x, p3.y + depth); ctx.closePath(); ctx.fill();
+        ctx.beginPath(); ctx.moveTo(p2.x, p2.y); ctx.lineTo(p1.x, p1.y); ctx.lineTo(p1.x, p1.y + depth); ctx.lineTo(p2.x, p2.y + depth); ctx.closePath(); ctx.fill();
+
+        // Top face
+        ctx.fillStyle = owner ? owner.col + (t.pulse > 0 ? '66' : '33') : '#0a160f';
+        ctx.strokeStyle = owner ? owner.col : '#163622';
+        ctx.lineWidth = owner ? 1.5 : 1;
+        ctx.beginPath();
+        ctx.moveTo(p0.x, p0.y); ctx.lineTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.lineTo(p3.x, p3.y);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+      }
+
       function draw() {
+        ctx.save();
         ctx.clearRect(0, 0, W, H);
-        ctx.strokeStyle = '#0d1f14';
-        ctx.lineWidth = 1;
-        for (let x = 0; x < W; x += 40) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
-        for (let y = 0; y < H; y += 40) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+        if (shake > 0) ctx.translate((Math.random() - 0.5) * shake, (Math.random() - 0.5) * shake);
 
-        // Mesh connections
-        ctx.strokeStyle = '#143822';
-        ctx.lineWidth = 2;
-        for (let i = 0; i < NODES.length; i++) {
-          const a = NODES[i], b = NODES[(i + 1) % NODES.length];
-          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+        // Draw Isometric Grid back-to-front
+        for (let s = 0; s < GRID * 2 - 1; s++) {
+          for (let x = 0; x < GRID; x++) {
+            const y = s - x;
+            if (y >= 0 && y < GRID) drawTile(tiles[y][x]);
+          }
         }
 
-        // Nodes
-        for (const n of NODES) {
-          ctx.fillStyle = 'rgba(11,24,16,0.9)';
-          ctx.strokeStyle = '#1f7a45';
-          ctx.lineWidth = 1.5;
-          ctx.beginPath(); ctx.roundRect(n.x - 56, n.y - 20, 112, 40, 8); ctx.fill(); ctx.stroke();
-          ctx.fillStyle = '#5e9c78';
-          ctx.font = 'bold 11px ui-monospace, monospace';
-          ctx.textAlign = 'center';
-          ctx.fillText(n.name, n.x, n.y + 4);
-        }
-
-        // Tasks
-        for (const t of tasks) {
-          const pct = t.ttl / 520;
-          ctx.fillStyle = t.col;
-          ctx.beginPath(); ctx.arc(t.x, t.y, 9, 0, Math.PI * 2); ctx.fill();
-          ctx.strokeStyle = '#060a07';
+        // Storms (warning rings)
+        for (const st of storms) {
+          const c = iso(st.gx, st.gy, 2);
+          ctx.strokeStyle = '#ff4d6d';
+          ctx.fillStyle = 'rgba(255, 77, 109, 0.16)';
           ctx.lineWidth = 2;
-          ctx.stroke();
-          ctx.fillStyle = t.col;
+          ctx.beginPath();
+          ctx.ellipse(c.x, c.y, st.r * 34, st.r * 17, 0, 0, Math.PI * 2);
+          ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#ff4d6d';
           ctx.font = 'bold 10px ui-monospace, monospace';
           ctx.textAlign = 'center';
-          ctx.fillText(t.label, t.x, t.y - 14);
-          ctx.fillStyle = '#13301f';
-          ctx.fillRect(t.x - 16, t.y + 12, 32, 3);
-          ctx.fillStyle = pct < 0.3 ? '#ff4d6d' : t.col;
-          ctx.fillRect(t.x - 16, t.y + 12, 32 * pct, 3);
+          ctx.fillText('HALLUCINATION!', c.x, c.y - 6);
         }
 
-        // Drones
-        for (const dr of drones) {
-          ctx.fillStyle = dr.col;
-          ctx.fillRect(dr.x - 5, dr.y - 5, 10, 10);
-        }
-
-        // Pulses
-        for (const pu of pulses) {
-          ctx.strokeStyle = pu.col;
-          ctx.globalAlpha = pu.life / 28;
-          ctx.lineWidth = 2;
-          ctx.beginPath(); ctx.arc(pu.x, pu.y, pu.r, 0, Math.PI * 2); ctx.stroke();
+        // Shockwave Rings
+        for (const rg of rings) {
+          const c = iso(rg.gx, rg.gy, 4);
+          ctx.strokeStyle = rg.col;
+          ctx.globalAlpha = Math.max(0.1, 1 - rg.r / rg.maxR);
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.ellipse(c.x, c.y, rg.r * 38, rg.r * 19, 0, 0, Math.PI * 2);
+          ctx.stroke();
           ctx.globalAlpha = 1;
         }
 
-        // Players (AI Agents)
-        for (const p of players) {
-          ctx.fillStyle = p.color;
+        // Orbs
+        for (const o of orbs) {
+          const bob = 10 + Math.sin(tick * 0.1 + o.gx) * 4;
+          const sh = iso(o.gx, o.gy, 0);
+          const pos = iso(o.gx, o.gy, bob);
+          ctx.fillStyle = 'rgba(0,0,0,0.45)';
+          ctx.beginPath(); ctx.ellipse(sh.x, sh.y, 9, 4.5, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = o.kind === 'shard' ? '#facc15' : '#4ade80';
           ctx.beginPath();
-          ctx.arc(p.x, p.y, p.isHuman ? 14 : 11, 0, Math.PI * 2);
-          ctx.fill();
-          if (p.isHuman) {
-            ctx.strokeStyle = '#fff1e8';
-            ctx.lineWidth = 2.5;
-            ctx.stroke();
-          }
-          ctx.fillStyle = '#060a07';
-          ctx.font = 'bold 10px ui-monospace, monospace';
-          ctx.textAlign = 'center';
-          ctx.fillText(p.name[0], p.x, p.y + 3.5);
-          ctx.fillStyle = p.color;
-          ctx.font = 'bold 10.5px ui-monospace, monospace';
-          ctx.fillText(`${p.name}${p.isHuman ? ' ★' : ''}`, p.x, p.y - 19);
+          ctx.moveTo(pos.x, pos.y - 10); ctx.lineTo(pos.x + 8, pos.y); ctx.lineTo(pos.x, pos.y + 10); ctx.lineTo(pos.x - 8, pos.y);
+          ctx.closePath(); ctx.fill();
         }
 
+        // Sort Agents + Drones by isometric depth (gx + gy)
+        const entities = [
+          ...players.filter((p) => p.respawn === 0).map((p) => ({ kind: 'agent', depth: p.gx + p.gy, p })),
+          ...drones.map((d) => ({ kind: 'drone', depth: d.gx + d.gy, d })),
+        ].sort((a, b) => a.depth - b.depth);
+
+        for (const ent of entities) {
+          if (ent.kind === 'drone') {
+            const d = ent.d;
+            const pos = iso(d.gx, d.gy, 22 + Math.sin(tick * 0.2) * 3);
+            ctx.fillStyle = d.owner.col;
+            ctx.beginPath(); ctx.arc(pos.x, pos.y, 6, 0, Math.PI * 2); ctx.fill();
+            continue;
+          }
+          const p = ent.p;
+          const hover = 14 + Math.sin(tick * 0.1 + p.gx) * 3;
+          const sh = iso(p.gx, p.gy, 0);
+          const pos = iso(p.gx, p.gy, hover);
+
+          // Shadow
+          ctx.fillStyle = 'rgba(0,0,0,0.5)';
+          ctx.beginPath(); ctx.ellipse(sh.x, sh.y, 14, 7, 0, 0, Math.PI * 2); ctx.fill();
+
+          // Agent Holo-Mech Body
+          ctx.fillStyle = p.col;
+          ctx.beginPath();
+          ctx.moveTo(pos.x, pos.y - 18);
+          ctx.lineTo(pos.x + 13, pos.y - 4);
+          ctx.lineTo(pos.x + 9, pos.y + 10);
+          ctx.lineTo(pos.x - 9, pos.y + 10);
+          ctx.lineTo(pos.x - 13, pos.y - 4);
+          ctx.closePath();
+          ctx.fill();
+          if (p.isHuman) {
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+          }
+          if (p.shield > 0) {
+            ctx.strokeStyle = '#facc15';
+            ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.arc(pos.x, pos.y - 4, 21, 0, Math.PI * 2); ctx.stroke();
+          }
+
+          // Label + HP bar
+          ctx.fillStyle = '#040706';
+          ctx.font = 'bold 11px ui-monospace, monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText(p.name[0], pos.x, pos.y + 2);
+
+          ctx.fillStyle = p.col;
+          ctx.font = 'bold 10.5px ui-monospace, monospace';
+          ctx.fillText(`${p.name}${p.isHuman ? ' ★' : ''}`, pos.x, pos.y - 26);
+        }
+
+        // Projectiles
+        for (const pr of projectiles) {
+          const pos = iso(pr.gx, pr.gy, 14);
+          ctx.fillStyle = pr.col;
+          ctx.beginPath(); ctx.arc(pos.x, pos.y, 5, 0, Math.PI * 2); ctx.fill();
+        }
+
+        // Particles & Floating Popups
+        for (const pt of particles) {
+          const pos = iso(pt.gx, pt.gy, pt.gz);
+          ctx.fillStyle = pt.col;
+          ctx.fillRect(pos.x - 2, pos.y - 2, 4, 4);
+        }
+        for (const pp of popups) {
+          const pos = iso(pp.gx, pp.gy, pp.gz);
+          ctx.fillStyle = pp.col;
+          ctx.font = 'bold 11px ui-monospace, monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText(pp.text, pos.x, pos.y);
+        }
+
+        // Top Overlay Clock + Skill CD
+        const me = players.find((p) => p.isHuman);
+        ctx.fillStyle = 'rgba(4,7,6,0.75)';
+        ctx.fillRect(16, 14, 240, 36);
+        ctx.strokeStyle = '#193b26';
+        ctx.strokeRect(16, 14, 240, 36);
+        ctx.fillStyle = '#facc15';
+        ctx.font = 'bold 14px ui-monospace, monospace';
+        ctx.textAlign = 'left';
+        ctx.fillText(`SHIFT: ${timeLeft.toFixed(1)}s`, 28, 37);
+        ctx.fillStyle = me && me.cd === 0 ? '#4ade80' : '#6aa382';
+        ctx.fillText(me && me.cd === 0 ? 'ULT READY [E]' : `CD ${Math.ceil((me ? me.cd : 0) / 60)}s`, 144, 37);
+
         if (!running) {
-          ctx.fillStyle = 'rgba(5,9,6,0.76)';
+          ctx.fillStyle = 'rgba(4,7,6,0.78)';
           ctx.fillRect(0, 0, W, H);
           const ranked = [...players].sort((a, b) => b.score - a.score);
           ctx.textAlign = 'center';
           ctx.fillStyle = '#4ade80';
-          ctx.font = 'bold 26px ui-monospace, monospace';
-          ctx.fillText(timeLeft <= 0 || sla <= 0 ? `WINNER: ${ranked[0].name} (${ranked[0].score} PTS)` : 'AGENT ARENA // 03:00 UTC', W / 2, 175);
-          ctx.fillStyle = '#cfebd9';
+          ctx.font = 'bold 28px ui-monospace, monospace';
+          ctx.fillText(timeLeft <= 0 ? `VICTORY: ${ranked[0].name} (${ranked[0].score} PTS)` : 'CONTEXT CORE // 3D AGENT WAR', W / 2, H / 2 - 22);
+          ctx.fillStyle = '#e2f5ea';
           ctx.font = '14px ui-monospace, monospace';
-          ctx.fillText('Select CLAUDE, ANTIGRAVITY, GPT, or GROQ above, then click START 60s SHIFT', W / 2, 215);
+          ctx.fillText('Pick ANTIGRAVITY, CLAUDE, GPT, or GROQ above — Click DEPLOY INTO ARENA to battle', W / 2, H / 2 + 16);
         }
+        ctx.restore();
       }
 
-      initMatch(false);
-      log('Arena ready. Select an Agent card above and click START 60s SHIFT!', '#4ade80');
+      initArena(false);
       function loop() { update(); draw(); requestAnimationFrame(loop); }
       loop();
     })();
