@@ -156,6 +156,10 @@ An admin API and panel for workflows, routes and engines, behind required admin 
 
 ## Stack
 
+<img alt="3D Isometric Stack Matrix" width="100%" src="https://raw.githubusercontent.com/Vishnu-vashishth/Vishnu-vashishth/main/assets/3d-stack.svg" />
+
+<br/>
+
 |  |  |
 | :-- | :-- |
 | **Languages** | TypeScript · JavaScript · Python |

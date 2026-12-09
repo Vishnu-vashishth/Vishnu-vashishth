@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="236" viewBox="0 0 1000 236" role="img" aria-label="3D Isometric Stack Matrix">
+  <defs>
+    <pattern id="sc" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="1.1" fill="#0D1F14" opacity=".55"/>
+    </pattern>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.2" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <style>
+    .mono { font-family: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace; }
+    .c1 { animation: bob 3.8s ease-in-out 0.0s infinite; }
+    .c2 { animation: bob 3.8s ease-in-out 0.5s infinite; }
+    .c3 { animation: bob 3.8s ease-in-out 1.0s infinite; }
+    .c4 { animation: bob 3.8s ease-in-out 1.5s infinite; }
+    .c5 { animation: bob 3.8s ease-in-out 2.0s infinite; }
+    .c6 { animation: bob 3.8s ease-in-out 2.5s infinite; }
+    .bus { stroke-dasharray: 6 10; animation: busFlow 1.6s linear infinite; }
+
+    @keyframes bob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    @keyframes busFlow {
+      to { stroke-dashoffset: -32; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; }
+    }
+  </style>
+
+  <rect width="1000" height="236" rx="14" fill="#060A07"/>
+  <rect width="1000" height="236" rx="14" fill="url(#sc)"/>
+  <rect x=".5" y=".5" width="999" height="235" rx="14" fill="none" stroke="#13301F"/>
+
+  <text x="32" y="34" fill="#1F7A45" font-size="12" class="mono">~$</text>
+  <text x="56" y="34" fill="#4ADE80" font-size="12" class="mono">kubectl get nodes --topology=3d-stack</text>
+
+  <!-- Glowing Isometric Bus Line -->
+  <line x1="120" y1="120" x2="880" y2="120" stroke="#13301F" stroke-width="4"/>
+  <line x1="120" y1="120" x2="880" y2="120" stroke="#4ADE80" stroke-width="1.8" class="bus" filter="url(#glow)"/>
+
+  <!-- Node 1: Runtime -->
+  <g class="c1">
+    <polygon points="116,74 166,99 116,124 66,99" fill="#143320" stroke="#4ADE80" stroke-width="1.2"/>
+    <polygon points="66,99 116,124 116,154 66,129" fill="#0B1D12" stroke="#1F7A45"/>
+    <polygon points="116,124 166,99 166,129 116,154" fill="#07120B" stroke="#13301F"/>
+    <text x="116" y="103" text-anchor="middle" fill="#CFEBD9" font-size="10" font-weight="700" class="mono">TS / PY</text>
+    <text x="116" y="176" text-anchor="middle" fill="#4ADE80" font-size="10" class="mono">NestJS · gRPC</text>
+    <text x="116" y="192" text-anchor="middle" fill="#5E9C78" font-size="9" class="mono">Protobuf</text>
+  </g>
+
+  <!-- Node 2: Payments -->
+  <g class="c2">
+    <polygon points="270,74 320,99 270,124 220,99" fill="#2A260D" stroke="#FACC15" stroke-width="1.2"/>
+    <polygon points="220,99 270,124 270,154 220,129" fill="#181608" stroke="#FACC15" stroke-opacity="0.65"/>
+    <polygon points="270,124 320,99 320,129 270,154" fill="#0E0D05" stroke="#FACC15" stroke-opacity="0.45"/>
+    <text x="270" y="103" text-anchor="middle" fill="#FACC15" font-size="10" font-weight="700" class="mono">PAYMENTS</text>
+    <text x="270" y="176" text-anchor="middle" fill="#FACC15" font-size="10" class="mono">Stripe · PayPal</text>
+    <text x="270" y="192" text-anchor="middle" fill="#5E9C78" font-size="9" class="mono">Idempotent</text>
+  </g>
+
+  <!-- Node 3: AWS Edge -->
+  <g class="c3">
+    <polygon points="424,74 474,99 424,124 374,99" fill="#143320" stroke="#4ADE80" stroke-width="1.2"/>
+    <polygon points="374,99 424,124 424,154 374,129" fill="#0B1D12" stroke="#1F7A45"/>
+    <polygon points="424,124 474,99 474,129 424,154" fill="#07120B" stroke="#13301F"/>
+    <text x="424" y="103" text-anchor="middle" fill="#CFEBD9" font-size="10" font-weight="700" class="mono">AWS</text>
+    <text x="424" y="176" text-anchor="middle" fill="#4ADE80" font-size="10" class="mono">SQS · Lambda</text>
+    <text x="424" y="192" text-anchor="middle" fill="#5E9C78" font-size="9" class="mono">API GW · KMS</text>
+  </g>
+
+  <!-- Node 4: Data -->
+  <g class="c4">
+    <polygon points="578,74 628,99 578,124 528,99" fill="#143320" stroke="#4ADE80" stroke-width="1.2"/>
+    <polygon points="528,99 578,124 578,154 528,129" fill="#0B1D12" stroke="#1F7A45"/>
+    <polygon points="578,124 628,99 628,129 578,154" fill="#07120B" stroke="#13301F"/>
+    <text x="578" y="103" text-anchor="middle" fill="#CFEBD9" font-size="10" font-weight="700" class="mono">STORAGE</text>
+    <text x="578" y="176" text-anchor="middle" fill="#4ADE80" font-size="10" class="mono">Mongo · Redis</text>
+    <text x="578" y="192" text-anchor="middle" fill="#5E9C78" font-size="9" class="mono">Typesense</text>
+  </g>
+
+  <!-- Node 5: Queues & Containers -->
+  <g class="c5">
+    <polygon points="732,74 782,99 732,124 682,99" fill="#143320" stroke="#4ADE80" stroke-width="1.2"/>
+    <polygon points="682,99 732,124 732,154 682,129" fill="#0B1D12" stroke="#1F7A45"/>
+    <polygon points="732,124 782,99 782,129 732,154" fill="#07120B" stroke="#13301F"/>
+    <text x="732" y="103" text-anchor="middle" fill="#CFEBD9" font-size="10" font-weight="700" class="mono">WORKERS</text>
+    <text x="732" y="176" text-anchor="middle" fill="#4ADE80" font-size="10" class="mono">BullMQ · Docker</text>
+    <text x="732" y="192" text-anchor="middle" fill="#5E9C78" font-size="9" class="mono">Async Media</text>
+  </g>
+
+  <!-- Node 6: Tooling -->
+  <g class="c6">
+    <polygon points="886,74 936,99 886,124 836,99" fill="#2A260D" stroke="#FACC15" stroke-width="1.2"/>
+    <polygon points="836,99 886,124 886,154 836,129" fill="#181608" stroke="#FACC15" stroke-opacity="0.65"/>
+    <polygon points="886,124 936,99 936,129 886,154" fill="#0E0D05" stroke="#FACC15" stroke-opacity="0.45"/>
+    <text x="886" y="103" text-anchor="middle" fill="#FACC15" font-size="10" font-weight="700" class="mono">TOOLING</text>
+    <text x="886" y="176" text-anchor="middle" fill="#FACC15" font-size="10" class="mono">Axiom · Jest</text>
+    <text x="886" y="192" text-anchor="middle" fill="#5E9C78" font-size="9" class="mono">GrowthBook · CI</text>
+  </g>
+</svg>
