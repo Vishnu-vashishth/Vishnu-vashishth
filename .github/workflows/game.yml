@@ -1,0 +1,60 @@
+name: Profile README Game
+
+on:
+  issues:
+    types: [opened]
+
+concurrency:
+  group: readme-game-move
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  play-move:
+    if: startsWith(github.event.issue.title, 'game:')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Process move and update README
+        id: game
+        env:
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_USER: ${{ github.event.issue.user.login }}
+        run: node scripts/game.mjs
+
+      - name: Commit updated board
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/game-state.json README.md
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(game): move by @${{ github.event.issue.user.login }} [skip ci]"
+            git push
+          fi
+
+      - name: Reply and close issue
+        uses: actions/github-script@v7
+        with:
+          script: |
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body: process.env.REPLY || 'Move processed!'
+            });
+            await github.rest.issues.update({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              state: 'closed'
+            });
+        env:
+          REPLY: ${{ steps.game.outputs.reply }}

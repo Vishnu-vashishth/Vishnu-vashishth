@@ -1,0 +1,11 @@
+{
+  "board": [null, null, null, null, null, null, null, null, null],
+  "status": "playing",
+  "winner": null,
+  "scores": {
+    "human": 0,
+    "bot": 0,
+    "draws": 0
+  },
+  "lastMove": "Fresh board — Humans (❌) go first!"
+}

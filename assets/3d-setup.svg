@@ -1,0 +1,218 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="390" viewBox="0 0 1000 390" role="img" aria-label="Vishnu Vashishth — 3D Isometric 3AM Backend Command Center">
+  <defs>
+    <pattern id="sc" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="1.1" fill="#0D1F14" opacity=".55"/>
+    </pattern>
+    <pattern id="isoGrid" width="48" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 48 12 L 24 24 L 0 12 Z" fill="none" stroke="#13301F" stroke-width="0.85" opacity="0.65"/>
+    </pattern>
+    <linearGradient id="scrGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1910"/>
+      <stop offset="100%" stop-color="#060D08"/>
+    </linearGradient>
+    <linearGradient id="pipeGreen" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4ADE80"/>
+      <stop offset="100%" stop-color="#FACC15"/>
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <style>
+    .mono { font-family: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace; }
+    .pulse { animation: pulseAnim 2.4s ease-in-out infinite; }
+    .pulse-slow { animation: pulseAnim 3.6s ease-in-out infinite; }
+    .blink { animation: blinkAnim 1.2s steps(2, start) infinite; }
+    .float-hi { animation: floatHi 4.2s ease-in-out infinite; }
+    .float-lo { animation: floatLo 4.8s ease-in-out infinite; }
+    .flow { stroke-dasharray: 8 12; animation: flowAnim 1.3s linear infinite; }
+    .flow-rev { stroke-dasharray: 6 14; animation: flowAnim 1.7s linear infinite reverse; }
+    .steam-a { animation: steamAnim 2.8s ease-in-out infinite; }
+    .steam-b { animation: steamAnim 2.8s ease-in-out 1.2s infinite; }
+
+    @keyframes pulseAnim {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.48; }
+    }
+    @keyframes blinkAnim {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.25; }
+    }
+    @keyframes floatHi {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    @keyframes floatLo {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    @keyframes flowAnim {
+      to { stroke-dashoffset: -40; }
+    }
+    @keyframes steamAnim {
+      0%, 100% { transform: translateY(0px); opacity: 0.72; }
+      50% { transform: translateY(-8px); opacity: 0.28; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; }
+    }
+  </style>
+
+  <!-- Terminal Card Canvas + Scanlines + Isometric Floor -->
+  <rect width="1000" height="390" rx="14" fill="#060A07"/>
+  <rect width="1000" height="390" rx="14" fill="url(#sc)"/>
+  <rect x="20" y="46" width="960" height="296" rx="10" fill="url(#isoGrid)" opacity="0.65"/>
+  <rect x=".5" y=".5" width="999" height="389" rx="14" fill="none" stroke="#13301F"/>
+
+  <!-- Top Terminal Bar -->
+  <rect x="1" y="1" width="998" height="38" rx="13" fill="#0A130D"/>
+  <rect x="1" y="24" width="998" height="15" fill="#0A130D"/>
+  <line x1="0" y1="39" x2="1000" y2="39" stroke="#13301F" stroke-width="1"/>
+  <circle cx="24" cy="20" r="5" fill="#1F7A45"/>
+  <circle cx="42" cy="20" r="5" fill="#FACC15"/>
+  <circle cx="60" cy="20" r="5" fill="#4ADE80"/>
+  <text x="84" y="24" fill="#5E9C78" font-size="11.5" class="mono">~$ ./3am-command-center --topology=isometric --guard=all-paths</text>
+  <circle cx="842" cy="20" r="4" fill="#4ADE80" class="pulse" filter="url(#glow)"/>
+  <text x="854" y="24" fill="#4ADE80" font-size="11" class="mono">03:00 UTC · ARMED</text>
+
+  <!-- Isometric Data Conduits -->
+  <path d="M 272 232 L 364 278" fill="none" stroke="#13301F" stroke-width="5" stroke-linecap="round"/>
+  <path d="M 272 232 L 364 278" fill="none" stroke="url(#pipeGreen)" stroke-width="2.2" class="flow" filter="url(#glow)"/>
+
+  <path d="M 636 278 L 728 232" fill="none" stroke="#13301F" stroke-width="5" stroke-linecap="round"/>
+  <path d="M 636 278 L 728 232" fill="none" stroke="#4ADE80" stroke-width="2.2" class="flow-rev" filter="url(#glow)"/>
+
+  <!-- ========================================================= -->
+  <!-- LEFT: 3D ISOMETRIC PAYMENT & gRPC CLUSTER RACK            -->
+  <!-- ========================================================= -->
+  <g>
+    <!-- Shadow -->
+    <polygon points="186,256 274,212 186,168 98,212" fill="#030504" opacity="0.85"/>
+
+    <!-- Blade 1 (Bottom: SQS + Settlement Ledger) -->
+    <polygon points="186,210 264,171 186,132 108,171" fill="#0E1E14" stroke="#1F7A45" stroke-width="1"/>
+    <polygon points="108,171 186,210 186,232 108,193" fill="#09150E" stroke="#13301F"/>
+    <polygon points="186,210 264,171 264,193 186,232" fill="#07100A" stroke="#13301F"/>
+    <circle cx="122" cy="187" r="2.6" fill="#4ADE80" class="pulse"/>
+    <circle cx="133" cy="192.5" r="2.6" fill="#FACC15" class="pulse-slow"/>
+    <line x1="146" y1="199" x2="174" y2="213" stroke="#4ADE80" stroke-width="2" opacity="0.85"/>
+
+    <!-- Blade 2 (Middle: Idempotency + Stale-Write Guard) -->
+    <polygon points="186,176 264,137 186,98 108,137" fill="#112418" stroke="#1F7A45" stroke-width="1.1"/>
+    <polygon points="108,137 186,176 186,198 108,159" fill="#0B1910" stroke="#13301F"/>
+    <polygon points="186,176 264,137 264,159 186,198" fill="#07110B" stroke="#13301F"/>
+    <circle cx="122" cy="153" r="2.6" fill="#4ADE80" class="pulse-slow"/>
+    <circle cx="133" cy="158.5" r="2.6" fill="#4ADE80" class="pulse"/>
+    <line x1="146" y1="165" x2="174" y2="179" stroke="#FACC15" stroke-width="2" opacity="0.85"/>
+
+    <!-- Blade 3 (Top: API GW + Lambda + gRPC Mesh) -->
+    <polygon points="186,142 264,103 186,64 108,103" fill="#142B1D" stroke="#4ADE80" stroke-opacity="0.75" stroke-width="1.2"/>
+    <polygon points="108,103 186,142 186,164 108,125" fill="#0C1C12" stroke="#1F7A45"/>
+    <polygon points="186,142 264,103 264,125 186,164" fill="#08130C" stroke="#13301F"/>
+    <circle cx="122" cy="119" r="2.8" fill="#4ADE80" filter="url(#glow)"/>
+    <circle cx="133" cy="124.5" r="2.8" fill="#4ADE80" class="pulse"/>
+    <line x1="146" y1="131" x2="174" y2="145" stroke="#4ADE80" stroke-width="2.2"/>
+    <text x="195" y="147" fill="#5E9C78" font-size="8" class="mono" transform="skewY(-26.5)">gRPC</text>
+
+    <text x="186" y="274" text-anchor="middle" fill="#CFEBD9" font-size="11" class="mono">PAYMENT · SQS · gRPC</text>
+    <text x="186" y="290" text-anchor="middle" fill="#5E9C78" font-size="9.5" class="mono">exactly-once settlement</text>
+  </g>
+
+  <!-- ========================================================= -->
+  <!-- CENTER: 3D ISOMETRIC 3AM ENGINEER WORKSTATION             -->
+  <!-- ========================================================= -->
+  <g transform="translate(0, 6)">
+    <!-- Floor Shadow -->
+    <polygon points="500,336 654,259 500,182 346,259" fill="#030504" opacity="0.88"/>
+
+    <!-- Desk Legs -->
+    <line x1="376" y1="242" x2="376" y2="292" stroke="#13301F" stroke-width="5" stroke-linecap="round"/>
+    <line x1="500" y1="304" x2="500" y2="332" stroke="#13301F" stroke-width="5" stroke-linecap="round"/>
+    <line x1="624" y1="242" x2="624" y2="292" stroke="#13301F" stroke-width="5" stroke-linecap="round"/>
+
+    <!-- Isometric Desk Slab -->
+    <polygon points="500,162 642,233 500,304 358,233" fill="#0D1C13" stroke="#1F7A45" stroke-width="1.2"/>
+    <polygon points="358,233 500,304 500,316 358,245" fill="#09130D" stroke="#13301F"/>
+    <polygon points="500,304 642,233 642,245 500,316" fill="#060C08" stroke="#13301F"/>
+
+    <!-- Desk Mat -->
+    <polygon points="498,194 578,234 498,274 418,234" fill="#07100B" stroke="#13301F" stroke-width="1"/>
+
+    <!-- 3D Monitor Stand -->
+    <polygon points="500,192 524,204 500,216 476,204" fill="#13301F"/>
+    <rect x="496" y="170" width="8" height="32" fill="#1F7A45"/>
+
+    <!-- 3D Ultrawide Monitor -->
+    <polygon points="426,118 570,190 570,220 426,148" fill="#0A150E" stroke="#13301F"/>
+    <polygon points="428,88 572,160 572,216 428,144" fill="#060A07" stroke="#4ADE80" stroke-width="1.5" filter="url(#glow)"/>
+    <polygon points="434,95 566,161 566,208 434,142" fill="url(#scrGrad)"/>
+
+    <!-- Live Terminal Output on 3D Isometric Screen -->
+    <g transform="translate(440, 110) skewY(26.565)">
+      <text x="0" y="7" fill="#4ADE80" font-size="6.8" class="mono">✓ settle(tx_9f2a) 12ms</text>
+      <text x="0" y="18" fill="#CFEBD9" font-size="6.8" class="mono">✓ grpc.scope(corr=01J9)</text>
+      <text x="0" y="29" fill="#FACC15" font-size="6.8" class="mono">! json.shed(16KB) OK</text>
+      <text x="0" y="40" fill="#5E9C78" font-size="6.8" class="mono">● bullmq.img active=14</text>
+      <rect x="0" y="46" width="5" height="7" fill="#4ADE80" class="blink"/>
+    </g>
+
+    <!-- 3D Backlit Mechanical Keyboard -->
+    <polygon points="482,218 532,243 512,253 462,228" fill="#0E2115" stroke="#4ADE80" stroke-opacity="0.55"/>
+    <polygon points="462,228 512,253 512,257 462,232" fill="#08120C"/>
+    <polygon points="512,253 532,243 532,247 512,257" fill="#050A07"/>
+    <line x1="474" y1="227" x2="516" y2="248" stroke="#4ADE80" stroke-width="1" opacity="0.65"/>
+
+    <!-- 3D Mouse -->
+    <polygon points="548,248 561,254.5 552,259 539,252.5" fill="#13301F" stroke="#4ADE80" stroke-opacity="0.6"/>
+
+    <!-- 3D Coffee Mug + Steam -->
+    <g transform="translate(405, 224)">
+      <ellipse cx="0" cy="12" rx="9" ry="4.5" fill="#09130D" stroke="#13301F"/>
+      <rect x="-9" y="-2" width="18" height="14" fill="#CFEBD9"/>
+      <ellipse cx="0" cy="12" rx="9" ry="4.5" fill="#9BC9AC"/>
+      <ellipse cx="0" cy="-2" rx="9" ry="4.5" fill="#E8F5EC" stroke="#5E9C78" stroke-width="0.6"/>
+      <ellipse cx="0" cy="-2" rx="6.5" ry="3" fill="#3B2314"/>
+      <path d="M 9 1 C 14 1, 14 9, 9 9" fill="none" stroke="#9BC9AC" stroke-width="2.2"/>
+      <path d="M -3 -8 Q -6 -13 -2 -18" fill="none" stroke="#5E9C78" stroke-width="1.4" stroke-linecap="round" class="steam-a"/>
+      <path d="M 3 -7 Q 6 -12 2 -17" fill="none" stroke="#5E9C78" stroke-width="1.4" stroke-linecap="round" class="steam-b"/>
+    </g>
+  </g>
+
+  <!-- ========================================================= -->
+  <!-- RIGHT: 3D FLOATING DATA RECOVERY & LLM ROUTER CUBES       -->
+  <!-- ========================================================= -->
+  <g>
+    <!-- Shadow -->
+    <polygon points="814,256 890,218 814,180 738,218" fill="#030504" opacity="0.85"/>
+
+    <!-- Bottom Cube: RocksDB / Delta / Postgres Recovery -->
+    <g class="float-lo">
+      <polygon points="814,168 866,194 814,220 762,194" fill="#143320" stroke="#4ADE80" stroke-width="1.2"/>
+      <polygon points="762,194 814,220 814,252 762,226" fill="#0B1D12" stroke="#1F7A45"/>
+      <polygon points="814,220 866,194 866,226 814,252" fill="#07120B" stroke="#13301F"/>
+      <text x="769" y="218" fill="#4ADE80" font-size="8.5" class="mono" transform="skewY(26.5)">ROCKS/PG</text>
+    </g>
+
+    <!-- Floating Top Cube: LLM Multi-Provider Edge Router -->
+    <g class="float-hi">
+      <polygon points="814,92 866,118 814,144 762,118" fill="#2A260D" stroke="#FACC15" stroke-width="1.3" filter="url(#glow)"/>
+      <polygon points="762,118 814,144 814,176 762,150" fill="#181608" stroke="#FACC15" stroke-opacity="0.7"/>
+      <polygon points="814,144 866,118 866,150 814,176" fill="#0E0D05" stroke="#FACC15" stroke-opacity="0.55"/>
+      <text x="772" y="142" fill="#FACC15" font-size="8.5" class="mono" transform="skewY(26.5)">LLM EDGE</text>
+    </g>
+
+    <text x="814" y="274" text-anchor="middle" fill="#CFEBD9" font-size="11" class="mono">LLM · ROCKSDB · BULLMQ</text>
+    <text x="814" y="290" text-anchor="middle" fill="#5E9C78" font-size="9.5" class="mono">recovery &amp; async workers</text>
+  </g>
+
+  <!-- Bottom Telemetry Strip -->
+  <line x1="0" y1="350" x2="1000" y2="350" stroke="#13301F" stroke-width="1"/>
+  <text x="28" y="373" fill="#4ADE80" font-size="12" font-weight="700" class="mono">vishnu-vashishth</text>
+  <text x="164" y="373" fill="#5E9C78" font-size="11.5" class="mono">:: 3 microservices · 14 shared libs · failure-first architecture</text>
+  <text x="972" y="373" text-anchor="end" fill="#FACC15" font-size="11" class="mono">LATENCY: 4ms · LEDGER: CONSISTENT</text>
+</svg>
