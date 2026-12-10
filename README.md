@@ -148,29 +148,29 @@ An admin API and panel for workflows, routes and engines, behind required admin 
   <a href="https://vishnu-vashishth.github.io/Vishnu-vashishth/skyline/" title="Open interactive 3D Skyline: orbit, zoom and inspect any date">
     <picture>
       <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/Vishnu-vashishth/Vishnu-vashishth/main/art/skyline/last-12-months-narrow.svg" />
-      <img src="https://raw.githubusercontent.com/Vishnu-vashishth/Vishnu-vashishth/main/art/skyline/last-12-months.svg" alt="1902 contributions in the last 12 months as a rotating 3D skyline" width="100%" />
+      <img src="https://raw.githubusercontent.com/Vishnu-vashishth/Vishnu-vashishth/main/art/skyline/last-12-months.svg" alt="38 contributions in the last 12 months as a rotating 3D skyline" width="100%" />
     </picture>
   </a>
 </p>
 
 <details name="skyline-range">
-<summary><b>📅 Last 30 days</b> · 448 contributions</summary>
+<summary><b>📅 Last 30 days</b> · 32 contributions</summary>
 <br />
 <p align="center">
   <picture>
     <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/Vishnu-vashishth/Vishnu-vashishth/main/art/skyline/last-30-days-narrow.svg" />
-    <img src="https://raw.githubusercontent.com/Vishnu-vashishth/Vishnu-vashishth/main/art/skyline/last-30-days.svg" alt="448 contributions in the last 30 days as a 3D skyline" width="100%" />
+    <img src="https://raw.githubusercontent.com/Vishnu-vashishth/Vishnu-vashishth/main/art/skyline/last-30-days.svg" alt="32 contributions in the last 30 days as a 3D skyline" width="100%" />
   </picture>
 </p>
 </details>
 
 <details name="skyline-range">
-<summary><b>📅 Last 90 days</b> · 833 contributions</summary>
+<summary><b>📅 Last 90 days</b> · 36 contributions</summary>
 <br />
 <p align="center">
   <picture>
     <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/Vishnu-vashishth/Vishnu-vashishth/main/art/skyline/last-90-days-narrow.svg" />
-    <img src="https://raw.githubusercontent.com/Vishnu-vashishth/Vishnu-vashishth/main/art/skyline/last-90-days.svg" alt="833 contributions in the last 90 days as a 3D skyline" width="100%" />
+    <img src="https://raw.githubusercontent.com/Vishnu-vashishth/Vishnu-vashishth/main/art/skyline/last-90-days.svg" alt="36 contributions in the last 90 days as a 3D skyline" width="100%" />
   </picture>
 </p>
 </details>
@@ -181,31 +181,19 @@ An admin API and panel for workflows, routes and engines, behind required admin 
 <p align="center">
   <picture>
     <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/Vishnu-vashishth/Vishnu-vashishth/main/art/skyline/2026-narrow.svg" />
-    <img src="https://raw.githubusercontent.com/Vishnu-vashishth/Vishnu-vashishth/main/art/skyline/2026.svg" alt="1775 contributions in 2026 so far as a 3D skyline" width="100%" />
-  </picture>
-</p>
-<p align="center">
-  <picture>
-    <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/Vishnu-vashishth/Vishnu-vashishth/main/art/skyline/2025-narrow.svg" />
-    <img src="https://raw.githubusercontent.com/Vishnu-vashishth/Vishnu-vashishth/main/art/skyline/2025.svg" alt="1193 contributions in 2025 as a 3D skyline" width="100%" />
-  </picture>
-</p>
-<p align="center">
-  <picture>
-    <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/Vishnu-vashishth/Vishnu-vashishth/main/art/skyline/2024-narrow.svg" />
-    <img src="https://raw.githubusercontent.com/Vishnu-vashishth/Vishnu-vashishth/main/art/skyline/2024.svg" alt="207 contributions in 2024 as a 3D skyline" width="100%" />
+    <img src="https://raw.githubusercontent.com/Vishnu-vashishth/Vishnu-vashishth/main/art/skyline/2026.svg" alt="38 contributions in 2026 so far as a 3D skyline" width="100%" />
   </picture>
 </p>
 <p align="center">
   <picture>
     <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/Vishnu-vashishth/Vishnu-vashishth/main/art/skyline/2023-narrow.svg" />
-    <img src="https://raw.githubusercontent.com/Vishnu-vashishth/Vishnu-vashishth/main/art/skyline/2023.svg" alt="165 contributions in 2023 as a 3D skyline" width="100%" />
+    <img src="https://raw.githubusercontent.com/Vishnu-vashishth/Vishnu-vashishth/main/art/skyline/2023.svg" alt="126 contributions in 2023 as a 3D skyline" width="100%" />
   </picture>
 </p>
 <p align="center">
   <picture>
     <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/Vishnu-vashishth/Vishnu-vashishth/main/art/skyline/2022-narrow.svg" />
-    <img src="https://raw.githubusercontent.com/Vishnu-vashishth/Vishnu-vashishth/main/art/skyline/2022.svg" alt="103 contributions in 2022 as a 3D skyline" width="100%" />
+    <img src="https://raw.githubusercontent.com/Vishnu-vashishth/Vishnu-vashishth/main/art/skyline/2022.svg" alt="101 contributions in 2022 as a 3D skyline" width="100%" />
   </picture>
 </p>
 <p align="center">
