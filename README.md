@@ -165,12 +165,12 @@ An admin API and panel for workflows, routes and engines, behind required admin 
 </details>
 
 <details name="skyline-range">
-<summary><b>📅 Last 90 days</b> · 36 contributions</summary>
+<summary><b>📅 Last 90 days</b> · 32 contributions</summary>
 <br />
 <p align="center">
   <picture>
     <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/Vishnu-vashishth/Vishnu-vashishth/main/art/skyline/last-90-days-narrow.svg" />
-    <img src="https://raw.githubusercontent.com/Vishnu-vashishth/Vishnu-vashishth/main/art/skyline/last-90-days.svg" alt="36 contributions in the last 90 days as a 3D skyline" width="100%" />
+    <img src="https://raw.githubusercontent.com/Vishnu-vashishth/Vishnu-vashishth/main/art/skyline/last-90-days.svg" alt="32 contributions in the last 90 days as a 3D skyline" width="100%" />
   </picture>
 </p>
 </details>
