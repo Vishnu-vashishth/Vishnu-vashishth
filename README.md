@@ -176,12 +176,18 @@ An admin API and panel for workflows, routes and engines, behind required admin 
 </details>
 
 <details name="skyline-range">
-<summary><b>🗓️ Year by year</b> · 2021 to 2026</summary>
+<summary><b>🗓️ Year by year</b> · 2021 to 2027</summary>
 <br />
 <p align="center">
   <picture>
+    <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/Vishnu-vashishth/Vishnu-vashishth/main/art/skyline/2027-narrow.svg" />
+    <img src="https://raw.githubusercontent.com/Vishnu-vashishth/Vishnu-vashishth/main/art/skyline/2027.svg" alt="0 contributions in 2027 so far as a 3D skyline" width="100%" />
+  </picture>
+</p>
+<p align="center">
+  <picture>
     <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/Vishnu-vashishth/Vishnu-vashishth/main/art/skyline/2026-narrow.svg" />
-    <img src="https://raw.githubusercontent.com/Vishnu-vashishth/Vishnu-vashishth/main/art/skyline/2026.svg" alt="38 contributions in 2026 so far as a 3D skyline" width="100%" />
+    <img src="https://raw.githubusercontent.com/Vishnu-vashishth/Vishnu-vashishth/main/art/skyline/2026.svg" alt="38 contributions in 2026 as a 3D skyline" width="100%" />
   </picture>
 </p>
 <p align="center">
